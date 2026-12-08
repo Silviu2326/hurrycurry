@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dvdwxct8qu2fm"]
+
+[ext_resource type="ArrayMesh" uid="uid://byebq6oifi2jk" path="res://map/items/glass_fill.res" id="1_apxu2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g0wwk"]
+resource_local_to_scene = true
+resource_name = "Material.002"
+cull_mode = 2
+metallic_specular = 0.0
+
+[node name="GlassFill" type="MeshInstance3D" unique_id=652949023]
+transform = Transform3D(0.125, 0, 0, 0, 0.125, 0, 0, 0, 0.125, 0, 0.125, 0)
+lod_bias = 3.0
+mesh = ExtResource("1_apxu2")
+surface_material_override/0 = SubResource("StandardMaterial3D_g0wwk")

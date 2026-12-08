@@ -1,0 +1,8 @@
+/target
+*~
+
+# Binarios locales (Godot y servidor compilado), perfil y logs
+/.demo/godot/
+/.demo/bin/
+/.demo/profile/
+*.log

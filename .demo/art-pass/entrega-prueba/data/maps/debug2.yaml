@@ -1,0 +1,66 @@
+# Hurry Curry! - a game about cooking
+# Copyright (C) 2026 Hurry Curry! Contributors
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published by
+# the Free Software Foundation, version 3 of the License only.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+#
+score_baseline: 100000
+map:
+    - "RRRTTRRRT|.............."
+    - "RRRHH+@@+D.............."
+    - "TTT+...................."
+    - "|||H...................."
+    - "........................"
+    - "........................"
+    - "........................"
+    - "....~..................."
+    - "........................"
+    - "........................"
+    - "........................"
+    - "........................"
+    - ".............'''''''''''"
+    - ".............''''''''.''"
+    - ".............'''''''''''"
+    - ".............'''''''''''"
+    - ".............''l''''''''"
+    - ".............'''''''''''"
+    - ".............''l''''''''"
+    - ".............'''''''''''"
+    - ".............'''''''''''"
+
+tiles:
+    "l": lamp -c
+    "~": floor -w --chef-spawn
+    ".": floor -w
+    "'": grass -w
+    "H": house-wall -c
+    "+": house-balcony -c
+    "R": house-roof -c
+    "T": house-roof-chimney -c
+    "|": house-side -c
+    "@": house-oriel -c
+    "D": house-door -c
+
+entities:
+    - !player_portal_pair { a: [5, 8], b: [15, 8] }
+    - !environment_effect { name: rain, on: 60, off: 40 }
+    - !environment_effect { name: wind, on: 60, off: 40 }
+    # - !tram
+    #   length: 4
+    #   character: 52
+    #   points: [[5, 5], [23, 3], [23, 15], [3, 15]]
+    #   smoothing: 3.
+    #   spacing: 0.3625
+    # - !pedestrians
+    #   points: [[7, 7], [19, 7], [19, 13], [7, 13]]
+    #   spawn_delay: 0.5
+    #   spawn_delay_stdev: 1

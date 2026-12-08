@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://buyelb8w7edpe"]
+
+[ext_resource type="Script" uid="uid://di7j0scdcg2ox" path="res://gui/menus/map_selector/map_list_item.gd" id="1_fywrp"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1n1yg"]
+
+
+[sub_resource type="StyleBoxFlat" id="Cream"]
+bg_color = Color(1, 0.985, 0.95, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_left = 14
+corner_radius_bottom_right = 14
+
+[sub_resource type="StyleBoxFlat" id="Peach"]
+bg_color = Color(1, 0.86, 0.77, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_left = 14
+corner_radius_bottom_right = 14
+
+[sub_resource type="StyleBoxFlat" id="Rose"]
+bg_color = Color(0.96, 0.77, 0.74, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_left = 14
+corner_radius_bottom_right = 14
+
+[sub_resource type="StyleBoxFlat" id="Focus"]
+bg_color = Color(0.55, 0.19, 0.27, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_left = 14
+corner_radius_bottom_right = 14
+draw_center = false
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.55, 0.19, 0.27, 1)
+
+[node name="KitchenCard" type="PanelContainer" unique_id=2062705951]
+custom_minimum_size = Vector2(0, 96)
+offset_bottom = 40.0
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_1n1yg")
+script = ExtResource("1_fywrp")
+
+[node name="Button" type="Button" parent="." unique_id=1213365601]
+layout_mode = 2
+
+theme_override_styles/normal = SubResource("Cream")
+theme_override_styles/hover = SubResource("Peach")
+theme_override_styles/pressed = SubResource("Rose")
+theme_override_styles/focus = SubResource("Focus")
+
+[node name="Food" type="TextureRect" parent="."]
+unique_name_in_owner = true
+mouse_filter = 2
+custom_minimum_size = Vector2(64, 64)
+size_flags_horizontal = 0
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1363186299]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 68
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1686608173]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="MarginContainer/VBoxContainer" unique_id=27759863]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.27, 0.13, 0.17, 1)
+theme_override_font_sizes/font_size = 18
+text = "Example Map"
+text_overrun_behavior = 3
+
+[node name="HBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1537690218]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Difficulty" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=741851992]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.41, 0.25, 0.23, 1)
+theme_override_font_sizes/font_size = 14
+text = "Medium"
+
+[node name="RecommendedPlayers" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1214181115]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.41, 0.25, 0.23, 1)
+theme_override_font_sizes/font_size = 14
+text = "5 players recommended"
+horizontal_alignment = 0
+text_overrun_behavior = 3

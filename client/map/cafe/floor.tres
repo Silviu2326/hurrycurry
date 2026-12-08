@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://map/cafe/floor.gdshader" id="floor"]
+[ext_resource type="Texture2D" path="res://map/cafe/azulejo_canela.webp" id="tile"]
+[ext_resource type="Texture2D" path="res://map/cafe/parquet_miel.webp" id="wood"]
+[ext_resource type="Texture2D" path="res://map/cafe/cenefa_art_nouveau.webp" id="inlay"]
+
+[resource]
+shader = ExtResource("floor")
+shader_parameter/hydraulic_texture = ExtResource("tile")
+shader_parameter/parquet_texture = ExtResource("wood")
+shader_parameter/botanical_texture = ExtResource("inlay")
+shader_parameter/tile_saturation = 0.62
+shader_parameter/tile_contrast = 0.86

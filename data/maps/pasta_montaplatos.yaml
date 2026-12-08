@@ -1,0 +1,31 @@
+name: "Pasta al montaplatos"
+players: 2
+difficulty: 2
+score_baseline: 100
+use_palettes: [default]
+order_groups: [noodles]
+map:
+    - "█████████████████"
+    - "█.NFfaaeJ..pps..█"
+    - "█..,............█"
+    - "█.......█.......█"
+    - "█....#V.█..W#...█"
+    - "█.......█.......█"
+    - "█....#R.█..S#...█"
+    - "█.hX....█.......█"
+    - "█.........tc.ct.█"
+    - "█...............█"
+    - "████████████|████"
+    - "''''''''''''?''''"
+tiles:
+    "N": "floor crate:noodles"
+    "V": "floor counter-window:red"
+    "W": "floor counter-window:red"
+    "R": "floor counter-window:blue"
+    "S": "floor counter-window:blue"
+entities:
+    - !customers
+      scaling_factor: 1
+      spawn_cooldown: 8
+    - !item_portal { from: [6, 4], to: [11, 4] }
+    - !item_portal { from: [11, 6], to: [6, 6] }

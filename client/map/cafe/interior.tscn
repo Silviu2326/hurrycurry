@@ -1,0 +1,213 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://map/cafe/awning.tscn" id="window"]
+[ext_resource type="PackedScene" path="res://map/cafe/models/jardinera.glb" id="plant"]
+[ext_resource type="Texture2D" path="res://map/cafe/enseigne.webp" id="sign_art"]
+[ext_resource type="PackedScene" path="res://map/cafe/models/hiedra.glb" id="ivy"]
+[ext_resource type="Shader" path="res://map/cafe/courtyard.gdshader" id="paving"]
+[ext_resource type="PackedScene" path="res://map/cafe/models/naranjo_del_patio.glb" id="tree"]
+[ext_resource type="PackedScene" path="res://map/cafe/models/cuenco_queso.glb" id="cheese_bowl"]
+[ext_resource type="PackedScene" path="res://map/cafe/sparrow.tscn" id="sparrow"]
+
+[ext_resource type="PackedScene" path="res://map/cafe/models/carpinteria.glb" id="joinery"]
+[ext_resource type="ArrayMesh" path="res://map/cafe/models/sombra_olivo.obj" id="olive_branch"]
+[ext_resource type="Shader" path="res://map/cafe/olive_shadow.gdshader" id="wind"]
+
+[sub_resource type="ShaderMaterial" id="branch_shadow"]
+shader = ExtResource("wind")
+
+[sub_resource type="StandardMaterial3D" id="oak"]
+albedo_color = Color(0.33, 0.19, 0.12, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="bronze"]
+albedo_color = Color(0.76471, 0.59216, 0.34902, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="cream"]
+albedo_color = Color(1, 0.92, 0.73, 1)
+emission_enabled = true
+emission = Color(1, 0.63, 0.24, 1)
+emission_energy_multiplier = 0.68
+roughness = 0.32
+
+[sub_resource type="StandardMaterial3D" id="pine"]
+albedo_color = Color(0.20392, 0.35686, 0.30588, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="pineDark"]
+albedo_color = Color(0.1451, 0.26667, 0.23529, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="petal"]
+albedo_color = Color(0.97255, 0.89412, 0.7451, 1)
+roughness = 0.84
+
+[sub_resource type="BoxMesh" id="BoxMesh"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh"]
+top_radius = 0.5
+bottom_radius = 0.46
+height = 1.0
+radial_segments = 20
+
+[sub_resource type="SphereMesh" id="SphereMesh"]
+radius = 0.5
+height = 1.0
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="painted_enamel"]
+albedo_texture = ExtResource("sign_art")
+roughness = 0.63
+emission_enabled = true
+emission_texture = ExtResource("sign_art")
+emission_energy_multiplier = 0.07
+texture_filter = 5
+
+[sub_resource type="QuadMesh" id="sign_face"]
+size = Vector2(3.81, 1.04)
+material = SubResource("painted_enamel")
+[sub_resource type="ShaderMaterial" id="stone"]
+shader = ExtResource("paving")
+
+[node name="CafeInterior" type="Node3D"]
+
+[node name="Joinery" parent="." instance=ExtResource("joinery")]
+
+[node name="WestCanopyShadow" type="MeshInstance3D" parent="."]
+position = Vector3(-2.15, 4.4, 6.19)
+rotation = Vector3(0.0, -0.32, 0.0)
+cast_shadow = 3
+mesh = ExtResource("olive_branch")
+material_override = SubResource("branch_shadow")
+
+[node name="EastCanopyShadow" type="MeshInstance3D" parent="."]
+position = Vector3(8.76, 4.4, 4.64)
+rotation = Vector3(0.0, 2.62, 0.0)
+cast_shadow = 3
+mesh = ExtResource("olive_branch")
+material_override = SubResource("branch_shadow")
+
+[node name="DiningCanopyShadow" type="MeshInstance3D" parent="."]
+position = Vector3(0.21, 4.4, 11.12)
+rotation = Vector3(0.0, 0.78, 0.0)
+scale = Vector3(0.88, 1.0, 0.88)
+cast_shadow = 3
+mesh = ExtResource("olive_branch")
+material_override = SubResource("branch_shadow")
+
+[node name="Patio" type="MeshInstance3D" parent="."]
+position = Vector3(6.5, -0.39, 4.8)
+scale = Vector3(45, 0.18, 38)
+mesh = SubResource("BoxMesh")
+material_override = SubResource("stone")
+
+[node name="WestOrangeTree" parent="." instance=ExtResource("tree")]
+position = Vector3(-1.1, -0.3, 1.4)
+
+[node name="EastOrangeTree" parent="." instance=ExtResource("tree")]
+position = Vector3(14.1, -0.3, 2.6)
+
+[node name="PatioWest" parent="." instance=ExtResource("tree")]
+position = Vector3(0.84, -0.30, 8.92)
+rotation = Vector3(0, 1.7, 0)
+
+[node name="PatioEast" parent="." instance=ExtResource("tree")]
+position = Vector3(12.14, -0.30, 8.90)
+rotation = Vector3(0, -0.6, 0)
+
+[node name="BowlOfCheese" parent="." instance=ExtResource("cheese_bowl")]
+position = Vector3(7.08, 0.505, 5.48)
+
+[node name="DoorOrangeTree" parent="." instance=ExtResource("tree")]
+position = Vector3(8.4, 0, 10.5)
+
+[node name="BackPanelling" type="MeshInstance3D" parent="."]
+position = Vector3(6.5, 1.17, 0.48)
+scale = Vector3(12.05, 2.36, 0.61)
+mesh = SubResource("BoxMesh")
+material_override = SubResource("pine")
+
+[node name="Cornice" type="MeshInstance3D" parent="."]
+position = Vector3(6.5, 2.35, 0.49)
+scale = Vector3(12.22, 0.096, 0.65)
+mesh = SubResource("BoxMesh")
+material_override = SubResource("oak")
+
+[node name="WestWindow" parent="." instance=ExtResource("window")]
+position = Vector3(2.62, 0.96, 0.8)
+scale = Vector3(1.17, 1.04, 1.06)
+
+[node name="WestFlowers" parent="." instance=ExtResource("plant")]
+position = Vector3(2.68, 0.91, 1)
+
+[node name="EastWindow" parent="." instance=ExtResource("window")]
+position = Vector3(10.38, 0.96, 0.8)
+scale = Vector3(1.17, 1.04, 1.06)
+
+[node name="EastFlowers" parent="." instance=ExtResource("plant")]
+position = Vector3(10.32, 0.91, 1)
+
+[node name="Sparrow" parent="." instance=ExtResource("sparrow")]
+
+[node name="SignFrame" type="MeshInstance3D" parent="."]
+position = Vector3(6.5, 1.71, 0.85)
+scale = Vector3(3.9, 1.09, 0.18)
+mesh = SubResource("BoxMesh")
+material_override = SubResource("bronze")
+
+[node name="SignEnamel" type="MeshInstance3D" parent="."]
+position = Vector3(6.5, 1.71, 0.957)
+scale = Vector3(3.80, 1.01, 0.065)
+mesh = SubResource("BoxMesh")
+material_override = SubResource("pineDark")
+
+[node name="PaintedSign" type="MeshInstance3D" parent="."]
+position = Vector3(6.5, 1.71, 1.012)
+rotation = Vector3(-0.045, 0, 0)
+mesh = SubResource("sign_face")
+[node name="LampArm0" type="MeshInstance3D" parent="."]
+position = Vector3(4.36, 2.05, 1.13)
+scale = Vector3(0.061, 0.058, 0.64)
+mesh = SubResource("BoxMesh")
+material_override = SubResource("bronze")
+
+[node name="Socket0" type="MeshInstance3D" parent="."]
+position = Vector3(4.36, 1.99, 1.42)
+scale = Vector3(0.14, 0.15, 0.14)
+mesh = SubResource("CylinderMesh")
+material_override = SubResource("bronze")
+
+[node name="MilkGlass0" type="MeshInstance3D" parent="."]
+position = Vector3(4.36, 1.80, 1.42)
+scale = Vector3(0.29, 0.32, 0.29)
+mesh = SubResource("SphereMesh")
+material_override = SubResource("cream")
+
+[node name="LampArm2" type="MeshInstance3D" parent="."]
+position = Vector3(8.64, 2.05, 1.13)
+scale = Vector3(0.061, 0.058, 0.64)
+mesh = SubResource("BoxMesh")
+material_override = SubResource("bronze")
+
+[node name="Socket2" type="MeshInstance3D" parent="."]
+position = Vector3(8.64, 1.99, 1.42)
+scale = Vector3(0.14, 0.15, 0.14)
+mesh = SubResource("CylinderMesh")
+material_override = SubResource("bronze")
+
+[node name="MilkGlass2" type="MeshInstance3D" parent="."]
+position = Vector3(8.64, 1.80, 1.42)
+scale = Vector3(0.29, 0.32, 0.29)
+mesh = SubResource("SphereMesh")
+material_override = SubResource("cream")
+
+[node name="WestIvy" parent="." instance=ExtResource("ivy")]
+position = Vector3(0.83, 1.98, 1.0)
+rotation = Vector3(0, 0.50, -0.08)
+
+[node name="EastIvy" parent="." instance=ExtResource("ivy")]
+position = Vector3(12.10, 2.03, 1.0)
+rotation = Vector3(0, -0.28, 0.12)

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://2warur3hlxao"]
+
+[ext_resource type="ArrayMesh" uid="uid://c3s71kxt7nhfb" path="res://map/items/mochi.res" id="1_ygb5f"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c143l"]
+
+[node name="Mochi" type="MeshInstance3D" unique_id=1419288615]
+transform = Transform3D(0.15, 0, 0, 0, 0.104, 0, 0, 0, 0.15, 0, 0.075, 0)
+mesh = ExtResource("1_ygb5f")
+surface_material_override/0 = SubResource("StandardMaterial3D_c143l")

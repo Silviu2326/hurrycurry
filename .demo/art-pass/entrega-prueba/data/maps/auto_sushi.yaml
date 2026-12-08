@@ -1,0 +1,70 @@
+# Hurry Curry! - a game about cooking
+# Copyright (C) 2026 Hurry Curry! Contributors
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published by
+# the Free Software Foundation, version 3 of the License only.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+#
+name: "AutoSushi"
+players: 2
+difficulty: 2
+flags:
+    disable_unknown_orders: true
+score_baseline: 200
+use_palettes: [default]
+map:
+    - "''''''''''''''''''*''''''"
+    - "'--,-█████████''*''''''''"
+    - "'----█BFEHDKh██▒█▒█▒█''*'"
+    - "'----|.......fff####█''''"
+    - "'--==██.............███'*"
+    - "'--=&›s.............›V█=="
+    - "'--=(███eepp####aafp█V█%)"
+    - "'--=+‹<█V<<<<<V<<<<<█V█)'"
+    - "'--==█^█V.cc.^V.cc.^█V██|"
+    - "'----█^█Vc..c^Vc..c^█V█tc"
+    - "'----█^█V....^V....^█V█c."
+    - "███--█^█Vc..c^<c..c^█V█.c"
+    - "..█--█^‹<..........^‹<█ct"
+    - "█▒█$$███▒█▒▒█||█▒▒█▒████▒"
+    - "'''--''''''*....*''''''''"
+    - "------------------------?"
+    - "-------------------------"
+
+tiles:
+    "P": "floor counter -i=pot"
+    ">": "floor conveyor --conveyor=1,0"
+    "<": "floor conveyor --conveyor=-1,0"
+    "^": "floor conveyor --conveyor=0,-1"
+    "V": "floor conveyor --conveyor=0,1"
+    "‹": "floor counter-window-conveyor --conveyor=-1,0"
+    "›": "floor counter-window-conveyor --conveyor=1,0"
+    "X": "floor trash --conveyor=0,-1"
+    ",": "path --chef-spawn"
+    "$": "path door"
+    ")": "grass chair"
+    "%": "grass table"
+    "&": "grass conveyor --conveyor=1,0"
+    "(": "grass conveyor --conveyor=0,-1"
+    "+": "grass trash --conveyor=0,-1"
+
+tile_entities:
+    ">": !conveyor { dir: [1, 0] }
+    "<": !conveyor { dir: [-1, 0] }
+    "›": !conveyor { dir: [1, 0] }
+    "‹": !conveyor { dir: [-1, 0] }
+    "v": !conveyor { dir: [0, 1] }
+    "^": !conveyor { dir: [0, -1] }
+    "X": !conveyor { dir: [0, -1] }
+
+entities:
+    - !customers
+      scaling_factor: 0.2

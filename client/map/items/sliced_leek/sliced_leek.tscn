@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dght3ftij5nx6"]
+
+[ext_resource type="ArrayMesh" uid="uid://bjb2vxii3mkny" path="res://map/items/sliced_leek/sliced_leek_1.res" id="1_ub7pe"]
+[ext_resource type="ArrayMesh" uid="uid://bthgt3jvyaet5" path="res://map/items/sliced_leek/sliced_leek_2.res" id="2_krib3"]
+[ext_resource type="ArrayMesh" uid="uid://dt2wy6k2rhly4" path="res://map/items/sliced_leek/sliced_leek_3.res" id="3_eq1cv"]
+[ext_resource type="ArrayMesh" uid="uid://deqd1uok1ahtn" path="res://map/items/sliced_leek/sliced_leek_4.res" id="4_eia2k"]
+[ext_resource type="ArrayMesh" uid="uid://cl36j3pufjfil" path="res://map/items/sliced_leek/sliced_leek_5.res" id="5_26kjl"]
+
+[node name="SlicedLeek" type="Node3D" unique_id=754926403]
+
+[node name="Node3D" type="Node3D" parent="." unique_id=1618880656]
+transform = Transform3D(-7.649493e-08, 0, 1.75, 0, 1.75, 0, -1.75, 0, -7.649493e-08, 0, 0, 0)
+
+[node name="leek_001" type="MeshInstance3D" parent="Node3D" unique_id=1739603265]
+transform = Transform3D(1, 0, 0, 0, 0.591008, 0.61566144, 0, -0.4617461, 0.7880107, 0, 0.03454741, 0.09892485)
+mesh = ExtResource("1_ub7pe")
+
+[node name="leek_002" type="MeshInstance3D" parent="Node3D" unique_id=10737438]
+transform = Transform3D(1, 0, 0, 0, 0.591008, 0.61566144, 0, -0.4617461, 0.7880107, -2.0835932e-06, 0.03454531, 0.04651942)
+mesh = ExtResource("2_krib3")
+
+[node name="leek_003" type="MeshInstance3D" parent="Node3D" unique_id=1275702161]
+transform = Transform3D(1, 0, 0, 0, 0.591008, 0.61566144, 0, -0.4617461, 0.7880107, -2.0874368e-06, 0.034545287, -0.004093088)
+mesh = ExtResource("3_eq1cv")
+
+[node name="leek_004" type="MeshInstance3D" parent="Node3D" unique_id=2052531974]
+transform = Transform3D(1, 0, 0, 0, 0.591008, 0.61566144, 0, -0.4617461, 0.7880107, -2.085316e-06, 0.03454527, -0.05421468)
+mesh = ExtResource("4_eia2k")
+
+[node name="leek_005" type="MeshInstance3D" parent="Node3D" unique_id=1421505896]
+transform = Transform3D(1, 0, 0, 0, 0.591008, 0.61566144, 0, -0.4617461, 0.7880107, -2.0847467e-06, 0.034545254, -0.10421119)
+mesh = ExtResource("5_26kjl")

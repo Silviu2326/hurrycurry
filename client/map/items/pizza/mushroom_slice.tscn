@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://da3d6rgfss3su"]
+
+[ext_resource type="ArrayMesh" uid="uid://b24bxvhik0ab2" path="res://map/items/pizza/mushroom_slice.res" id="1_6tyh4"]
+
+[node name="CookedMushroomSlice" type="Node3D" unique_id=1237055269]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=964430930]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.05)
+mesh = ExtResource("1_6tyh4")

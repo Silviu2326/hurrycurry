@@ -1,0 +1,86 @@
+# Hurry Curry! - a game about cooking
+# Copyright (C) 2026 Hurry Curry! Contributors
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published by
+# the Free Software Foundation, version 3 of the License only.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+#
+score_baseline: 100000
+timer: 1000000
+map:
+    - "........................"
+    - "........................"
+    - "..0123456789¹²³¼½°......"
+    - "..~....................."
+    - "...................€...."
+    - "..ab⌷cd.ef⌷gh.ij........"
+    - "........................"
+    - "..x...zzZ...Zzz........."
+    - "......yyy...yyy........."
+    - "........................"
+    - ".A......................"
+    - ".Æ............Ø........."
+    - ".A......................"
+    - ".B....C................."
+    - ".BBBCCC................."
+    - ".....................ø.."
+    - "........................"
+    - "........................"
+
+tiles:
+    "⌷": counter
+    "a": counter -i=foodprocessor
+    "b": sink
+    "c": oven
+    "d": freezer
+    "e": stove -i=pot
+    "f": stove -i=pan
+    "g": cutting-board
+    "h": rolling-board
+    "i": deep-fryer -xi=basket
+    "j": counter
+
+    "x": book --book
+    "y": chair -w
+    "z": counter -i=plate
+    "Z": counter -i=glass
+
+    "0": crate:rice -x
+    "1": crate:steak -x
+    "2": crate:tomato -x
+    "3": crate:leek -x
+    "4": crate:coconut -x
+    "5": crate:strawberry -x
+    "6": crate:flour -x
+    "7": crate:fish -x
+    "8": crate:cheese -x
+    "9": crate:lettuce -x
+    "¹": crate:mushroom -x
+    "²": crate:potato -x
+    "³": crate:bun -x
+    "¼": noodles-crate -x
+    "°": crate:tomato -x
+    "½": trash -x
+
+    "€": conveyor --demand-sink
+    "Ø": black-hole -w
+    "ø": white-hole -c
+    "~": floor -w --chef-spawn --customer-spawn
+    ".": floor -w
+    "Æ": counter-window:blue
+    "A": wall:blue -c
+    "B": wall:red -c
+    "C": wall:green -c
+
+entities:
+    - !player_portal { from: [14.5, 11.5], to: [21.5, 15.5] }
+    - !environment_effect { name: rain, on: 60, off: 40 }
+    - !environment_effect { name: wind, on: 60, off: 40 }

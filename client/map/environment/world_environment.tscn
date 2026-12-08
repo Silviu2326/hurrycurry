@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cb4ic3ssk4r8r"]
+
+[ext_resource type="Script" uid="uid://cwg7wympevxs4" path="res://map/auto_setup/environment_setup.gd" id="1_iatcp"]
+[ext_resource type="Material" uid="uid://617pq1rgdgbn" path="res://map/environment/presets/day_sky.tres" id="1_jk80v"]
+
+[sub_resource type="Sky" id="Sky_trwp7"]
+sky_material = ExtResource("1_jk80v")
+
+[sub_resource type="Environment" id="Environment_8cwcp"]
+resource_local_to_scene = true
+background_mode = 2
+sky = SubResource("Sky_trwp7")
+tonemap_mode = 2
+ssao_enabled = true
+sdfgi_use_occlusion = true
+sdfgi_energy = 2.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" unique_id=1422427611]
+environment = SubResource("Environment_8cwcp")
+script = ExtResource("1_iatcp")

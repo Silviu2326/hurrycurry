@@ -1,0 +1,26 @@
+name: "Pizza al minuto"
+players: 2
+difficulty: 1
+score_baseline: 80
+use_palettes: [default]
+order_groups: [pizza]
+map:
+    - "████████████████"
+    - "█.NFJKPefQoo...█"
+    - "█s.,..........p█"
+    - "█p............p█"
+    - "█h...p##p.....#█"
+    - "█X.............█"
+    - "█..............█"
+    - "█..............█"
+    - "█..tc..tc..tc..█"
+    - "█..............█"
+    - "████████|███████"
+    - "''''''''?'''''''"
+tiles:
+    "N": "floor crate:rolled-dough"
+    "Q": "floor counter -i=foodprocessor:tomato-juice"
+    "P": "floor crate:paprika"
+entities:
+    - !customers
+      scaling_factor: 0.5

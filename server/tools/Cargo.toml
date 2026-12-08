@@ -1,0 +1,14 @@
+[package]
+name = "hurrycurry-tools"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.102"
+log = "0.4.29"
+env_logger = "0.11.10"
+clap = { version = "4.6.1", features = ["derive"] }
+hurrycurry-protocol = { path = "../protocol" }
+hurrycurry-locale = { path = "../locale" }
+hurrycurry-data = { path = "../data" }
+serde_json = "1.0.149"

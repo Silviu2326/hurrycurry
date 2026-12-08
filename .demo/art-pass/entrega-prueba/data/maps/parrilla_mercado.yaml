@@ -1,0 +1,26 @@
+name: "Parrilla del mercado"
+players: 3
+difficulty: 2
+score_baseline: 100
+use_palettes: [default]
+order_groups: [steak, burger]
+map:
+    - "███████████████████"
+    - "█.AMFLJKINPbbee#..█"
+    - "█s.,.............d█"
+    - "█p...............p█"
+    - "█h...p##...##p...#█"
+    - "█X...............#█"
+    - "█.................█"
+    - "█.................█"
+    - "█.................█"
+    - "█..tc..tc..tc..tc.█"
+    - "█.................█"
+    - "█████████|█████████"
+    - "'''''''''?'''''''''"
+tiles:
+    "N": "floor crate:paprika"
+    "P": "floor crate:carrot"
+entities:
+    - !customers
+      scaling_factor: 0.5

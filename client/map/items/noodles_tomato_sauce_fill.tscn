@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cxwoxg732tgd8"]
+
+[ext_resource type="ArrayMesh" uid="uid://kwctvv8h54xj" path="res://map/items/noodles_tomato_sauce_fill.res" id="1_wu5sg"]
+
+[node name="NoodlesTomatoSauceFill" type="Node3D" unique_id=1260606454]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1027670850]
+transform = Transform3D(-0.60932875, -0.0051440885, -0.022176262, -0.014863605, 0.24028103, 0.038889483, 0.024445973, 0.017876228, -0.5291095, -0.007, 0.023, 0.011)
+mesh = ExtResource("1_wu5sg")

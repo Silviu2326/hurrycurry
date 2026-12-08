@@ -1,0 +1,26 @@
+name: "Obrador de la plaza"
+players: 3
+difficulty: 3
+score_baseline: 120
+use_palettes: [default]
+order_groups: [mochi, icecream, drinks]
+map:
+    - "███████████████████"
+    - "█.BCE.PQfua#f#pg..█"
+    - "█s.,.............g█"
+    - "█p...............s█"
+    - "█h...p##...##p...#█"
+    - "█X...............#█"
+    - "█.................█"
+    - "█.................█"
+    - "█.................█"
+    - "█..tc..tc..tc..tc.█"
+    - "█.................█"
+    - "█████████|█████████"
+    - "'''''''''?'''''''''"
+tiles:
+    "P": "floor crate:carrot"
+    "Q": "floor crate:avocado"
+entities:
+    - !customers
+      scaling_factor: 0.5

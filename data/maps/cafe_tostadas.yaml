@@ -1,0 +1,27 @@
+name: "Café Canela"
+players: 1
+difficulty: 1
+score_baseline: 80
+use_palettes: [default]
+order_groups: [toast]
+map:
+    - "█████████████"
+    - "█.MNFJoe#pY.█"
+    - "█s.........b█"
+    - "█p.........a█"
+    - "█h...,.,...Z█"
+    - "█X...qTq....█"
+    - "█...........█"
+    - "█.ctc...ctc.█"
+    - "█...........█"
+    - "██████|██████"
+    - "''''''?''''''"
+tiles:
+    "q": "floor counter"
+    "T": "floor counter -i=plate:baked-sliced-bun,sliced-cheese,sliced-tomato"
+    "Z": "floor crate:bacon"
+    "Y": "floor crate:egg"
+    "N": "floor crate:avocado"
+entities:
+    - !customers
+      scaling_factor: 0.5

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://coxh3mgvch5bd"]
+
+[ext_resource type="ArrayMesh" uid="uid://bomlbxf33hd11" path="res://map/tiles/door.res" id="1_wfoe6"]
+
+[node name="Door" type="Node3D" unique_id=1352926697]
+
+[node name="Door" type="MeshInstance3D" parent="." unique_id=1538534480]
+transform = Transform3D(5.96244e-09, 0, -0.5, 0, 0.5, 0, 0.5, 0, 5.96244e-09, 0, 0, 0)
+mesh = ExtResource("1_wfoe6")

@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://cr26jennm5c0c"]
+
+[ext_resource type="Script" uid="uid://bkvtm1jlme6jf" path="res://gui/overlays/overlays.gd" id="1_dcvak"]
+[ext_resource type="PackedScene" uid="uid://xcxbmynn8mhi" path="res://gui/overlays/chat.tscn" id="1_n4uhr"]
+[ext_resource type="PackedScene" uid="uid://bpikve6wlsjfl" path="res://gui/overlays/score.tscn" id="2_whygm"]
+[ext_resource type="PackedScene" uid="uid://46d2nv6g8n0r" path="res://gui/menus/vote.tscn" id="3_8ouu3"]
+[ext_resource type="PackedScene" uid="uid://dcrr1rwdwbkq8" path="res://gui/overlays/pinned_messages.tscn" id="3_dcvak"]
+[ext_resource type="PackedScene" uid="uid://c7pykhpdhgs64" path="res://gui/overlays/announce_title.tscn" id="5_whygm"]
+[ext_resource type="PackedScene" uid="uid://b21nrnkygiyjt" path="res://gui/overlays/popup_message/popup_message.tscn" id="7_jwd7s"]
+[ext_resource type="PackedScene" path="res://gui/overlays/cafe/service_guide.tscn" id="guide"]
+[ext_resource type="PackedScene" uid="uid://3lytexnfrub6" path="res://gui/overlays/debug/debug.tscn" id="8_8ouu3"]
+[ext_resource type="PackedScene" uid="uid://bq2sqb1u1l5ve" path="res://gui/overlays/onscreen_controls/controls.tscn" id="9_pe2w6"]
+
+[node name="Overlays" type="Control" unique_id=2071182967]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dcvak")
+
+[node name="VBox" type="VBoxContainer" parent="." unique_id=1560553151]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="PinnedMessages" parent="VBox" unique_id=1769024201 instance=ExtResource("3_dcvak")]
+layout_mode = 2
+
+[node name="Vote" parent="VBox" unique_id=1298395880 instance=ExtResource("3_8ouu3")]
+visible = false
+layout_mode = 2
+
+[node name="Score" parent="." unique_id=2068981342 instance=ExtResource("2_whygm")]
+layout_mode = 1
+
+[node name="ChatPreview" parent="." unique_id=1306284704 instance=ExtResource("1_n4uhr")]
+layout_mode = 1
+
+[node name="AnnounceTitle" parent="." unique_id=1456313117 instance=ExtResource("5_whygm")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ServiceGuide" parent="." instance=ExtResource("guide")]
+layout_mode = 1
+
+[node name="PopupMessage" parent="." unique_id=1024925196 instance=ExtResource("7_jwd7s")]
+layout_mode = 1
+
+[node name="Debug" parent="." unique_id=2125601218 instance=ExtResource("8_8ouu3")]
+layout_mode = 1
+
+[node name="OnscreenControls" parent="." unique_id=1028546052 instance=ExtResource("9_pe2w6")]
+layout_mode = 1

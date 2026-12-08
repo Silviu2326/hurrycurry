@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cmpwfkdnrm6e6"]
+
+[ext_resource type="ArrayMesh" uid="uid://cix4ji823kitw" path="res://map/items/leek.res" id="1_sum7m"]
+
+[node name="Leek" type="Node3D" unique_id=490278594]
+
+[node name="leek" type="MeshInstance3D" parent="." unique_id=1208900817]
+transform = Transform3D(-4.371139e-08, 0.75, -4.371139e-08, 0, -3.278354e-08, -1, -1, -3.278354e-08, 1.9106855e-15, -0.25, 0.1, 0)
+mesh = ExtResource("1_sum7m")

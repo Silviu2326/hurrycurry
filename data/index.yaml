@@ -1,0 +1,65 @@
+# Hurry Curry! - a game about cooking
+# Copyright (C) 2026 Hurry Curry! Contributors
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published by
+# the Free Software Foundation, version 3 of the License only.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+#
+
+# Difficulty levels:
+# 1 Easy
+# 2 Moderate
+# 3 Hard
+# 4 Very Hard
+# 5 Unplayable
+
+maps:
+    - cafe_tostadas
+    - huerto
+    - pizza_minuto
+    - barra_maki
+    - parrilla_mercado
+    - obrador_dulce
+    - gran_servicio
+    - cinta_maki
+    - pizza_expres
+    - muelle_expres
+    - mercado_pasante
+    - desayuno_ventanilla
+    - horchateria_chubasco
+    - pasta_montaplatos
+    - curry_dos_patios
+    - 5star
+    - anticurry
+    - auto_sushi
+    - bar
+    - bbq
+    - burgers_inc
+    - duplex
+    - junior
+    - line
+    - paris
+    - ring
+    - salad
+    - scattered
+    - senior
+    - sophomore
+    - souping
+    - station
+    - streetfood
+    - sushibar
+    - teeny
+    - zigzag
+
+recipes:
+    - none
+    - default
+    - anticurry

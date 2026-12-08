@@ -1,0 +1,421 @@
+[gd_scene format=3 uid="uid://ddl3efikvqp66"]
+
+[ext_resource type="Script" uid="uid://dxn6ow6hiwhbf" path="res://gui/menus/setup/setup.gd" id="1_mo46n"]
+[ext_resource type="Theme" uid="uid://ci2qajdoa1an1" path="res://gui/resources/theme/paper.tres" id="1_yq0aa"]
+[ext_resource type="Script" uid="uid://bd7bylb2t2m0" path="res://gui/components/touch_scroll_container.gd" id="2_4caf2"]
+[ext_resource type="FontFile" uid="uid://bo4vh5xkpvrh1" path="res://gui/resources/fonts/font-sansita-swashed.woff2" id="3_2vg4d"]
+[ext_resource type="FontVariation" uid="uid://dyitv6clmkcb6" path="res://gui/resources/theme/noto_sans_bold.tres" id="4_g1wcw"]
+[ext_resource type="AudioStream" uid="uid://do7ii5hx71p0m" path="res://gui/resources/sounds/page.ogg" id="5_xac6d"]
+[ext_resource type="AudioStream" uid="uid://5b3noxjmasmu" path="res://gui/resources/sounds/sign.ogg" id="6_wf0gh"]
+[ext_resource type="PackedScene" uid="uid://wwu574dq2r8h" path="res://map/kitchen_background.tscn" id="7_k81bu"]
+
+[sub_resource type="Animation" id="Animation_m4a1a"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ScrollContainer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_s1to2"]
+resource_name = "paper_slide"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ScrollContainer:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -1800), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wjgak"]
+_data = {
+&"RESET": SubResource("Animation_m4a1a"),
+&"paper_slide": SubResource("Animation_s1to2")
+}
+
+[sub_resource type="Gradient" id="Gradient_nsc3h"]
+colors = PackedColorArray(0.941084, 0.949219, 0.918643, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_amioi"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_bvvl7"]
+noise = SubResource("FastNoiseLite_amioi")
+color_ramp = SubResource("Gradient_nsc3h")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e7xn5"]
+bg_color = Color(0.196078, 0.196078, 0.235294, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="FontVariation" id="FontVariation_2cc7p"]
+base_font = ExtResource("3_2vg4d")
+
+[node name="SetupMenu" type="Control" unique_id=404427509]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mo46n")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=801678418]
+libraries/ = SubResource("AnimationLibrary_wjgak")
+speed_scale = 2.0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=453732115]
+clip_contents = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+script = ExtResource("2_4caf2")
+
+[node name="Control" type="Control" parent="ScrollContainer" unique_id=926239249]
+custom_minimum_size = Vector2(0, 1500)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="TextureRect" type="TextureRect" parent="ScrollContainer/Control" unique_id=193277072]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -559.57
+offset_right = 400.0
+offset_bottom = 571.801
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 0.0174533
+theme = ExtResource("1_yq0aa")
+texture = SubResource("NoiseTexture2D_bvvl7")
+
+[node name="Hole1" type="Panel" parent="ScrollContainer/Control/TextureRect" unique_id=1669256894]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -365.0
+offset_top = -189.686
+offset_right = -345.0
+offset_bottom = -169.686
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_e7xn5")
+
+[node name="Hole2" type="Panel" parent="ScrollContainer/Control/TextureRect" unique_id=1933964118]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -365.0
+offset_top = 130.314
+offset_right = -345.0
+offset_bottom = 150.314
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_e7xn5")
+
+[node name="PaperMargin" type="MarginContainer" parent="ScrollContainer/Control/TextureRect" unique_id=259726363]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_yq0aa")
+
+[node name="Contents" type="VBoxContainer" parent="ScrollContainer/Control/TextureRect/PaperMargin" unique_id=762897518]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents" unique_id=444263773]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("4_g1wcw")
+theme_override_font_sizes/font_size = 30
+text = "c.setup.contract_title"
+
+[node name="Sep" type="HSeparator" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents" unique_id=597860934]
+layout_mode = 2
+
+[node name="Intro" type="RichTextLabel" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents" unique_id=1526857931]
+layout_mode = 2
+bbcode_enabled = true
+text = "c.setup.contract_desc"
+fit_content = true
+scroll_active = false
+
+[node name="Name" type="VBoxContainer" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents" unique_id=995713403]
+layout_mode = 2
+
+[node name="Text" type="RichTextLabel" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/Name" unique_id=1957936520]
+layout_mode = 2
+bbcode_enabled = true
+text = "c.setup.name"
+fit_content = true
+scroll_active = false
+text_direction = 3
+
+[node name="Entry" type="HBoxContainer" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/Name" unique_id=981353664]
+layout_mode = 2
+
+[node name="LineEdit" type="LineEdit" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/Name/Entry" unique_id=656391196]
+custom_minimum_size = Vector2(300, 30)
+layout_mode = 2
+max_length = 32
+
+[node name="Position" type="VBoxContainer" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents" unique_id=345695622]
+layout_mode = 2
+
+[node name="Text" type="RichTextLabel" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/Position" unique_id=2100745661]
+layout_mode = 2
+bbcode_enabled = true
+text = "c.setup.position"
+fit_content = true
+scroll_active = false
+text_direction = 3
+
+[node name="Entry" type="HBoxContainer" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/Position" unique_id=699954849]
+layout_mode = 2
+
+[node name="LineEdit" type="LineEdit" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/Position/Entry" unique_id=1006902347]
+custom_minimum_size = Vector2(300, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.458824, 0, 0, 1)
+theme_override_colors/font_uneditable_color = Color(0.458824, 0, 0, 1)
+editable = false
+
+[node name="LineEdit2" type="Label" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/Position/Entry/LineEdit" unique_id=931716188]
+custom_minimum_size = Vector2(300, 30)
+layout_mode = 1
+offset_left = 9.97753
+offset_top = 3.2088
+offset_right = 309.978
+offset_bottom = 33.2088
+theme_override_colors/font_color = Color(0.458824, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_2vg4d")
+text = "c.setup.position.value"
+
+[node name="Uniform" type="VBoxContainer" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents" unique_id=1318727761]
+layout_mode = 2
+
+[node name="Text" type="RichTextLabel" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/Uniform" unique_id=134922495]
+layout_mode = 2
+bbcode_enabled = true
+text = "c.setup.uniform"
+fit_content = true
+scroll_active = false
+text_direction = 3
+
+[node name="ChefPicker" type="OptionButton" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/Uniform"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Select" type="HBoxContainer" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/Uniform" unique_id=1348732855]
+layout_mode = 2
+alignment = 1
+
+[node name="Experience" type="VBoxContainer" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents" unique_id=1727925079]
+layout_mode = 2
+
+[node name="Text" type="RichTextLabel" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/Experience" unique_id=1585821122]
+layout_mode = 2
+bbcode_enabled = true
+text = "c.setup.experience"
+fit_content = true
+scroll_active = false
+text_direction = 3
+
+[node name="Select" type="HBoxContainer" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/Experience" unique_id=1160761410]
+layout_mode = 2
+alignment = 1
+
+[node name="CheckBox" type="CheckBox" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/Experience/Select" unique_id=2127551975]
+layout_mode = 2
+text = "c.setup.experience.skip"
+text_direction = 3
+
+[node name="Duties" type="RichTextLabel" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents" unique_id=1120701239]
+layout_mode = 2
+bbcode_enabled = true
+text = "c.setup.duties"
+fit_content = true
+scroll_active = false
+text_direction = 3
+
+[node name="Compensation" type="VBoxContainer" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents" unique_id=1190128453]
+layout_mode = 2
+
+[node name="CompensationEntry" type="HBoxContainer" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/Compensation" unique_id=1052789456]
+layout_mode = 2
+
+[node name="Compensation" type="RichTextLabel" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/Compensation/CompensationEntry" unique_id=395129177]
+layout_mode = 2
+size_flags_horizontal = 3
+bbcode_enabled = true
+text = "c.setup.compensation"
+fit_content = true
+scroll_active = false
+text_direction = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/Compensation" unique_id=567833377]
+layout_mode = 2
+
+[node name="Text1" type="RichTextLabel" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/Compensation/HBoxContainer" unique_id=1462759622]
+layout_mode = 2
+size_flags_horizontal = 0
+bbcode_enabled = true
+text = "c.setup.compensation.salary.prefix"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="LineEdit" type="LineEdit" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/Compensation/HBoxContainer" unique_id=92292513]
+custom_minimum_size = Vector2(50, 30)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_uneditable_color = Color(0.478431, 0, 0, 1)
+editable = false
+
+[node name="LineEdit2" type="Label" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/Compensation/HBoxContainer/LineEdit" unique_id=1393543854]
+custom_minimum_size = Vector2(50, 30)
+layout_mode = 1
+offset_left = 9.55965
+offset_top = 4.09178
+offset_right = 79.5597
+offset_bottom = 34.0918
+theme_override_colors/font_color = Color(0.478431, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_2vg4d")
+text = "c.setup.compensation.salary"
+
+[node name="Text2" type="RichTextLabel" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/Compensation/HBoxContainer" unique_id=1170626801]
+layout_mode = 2
+size_flags_horizontal = 3
+bbcode_enabled = true
+text = "c.setup.compensation.salary.suffix"
+scroll_active = false
+
+[node name="Spacer" type="Control" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents" unique_id=1081095665]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Signatures" type="HBoxContainer" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents" unique_id=1621874485]
+layout_mode = 2
+
+[node name="EmployerMargin" type="MarginContainer" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/Signatures" unique_id=1739540174]
+layout_mode = 2
+
+[node name="Sign" type="VBoxContainer" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/Signatures/EmployerMargin" unique_id=1040025870]
+layout_mode = 2
+
+[node name="Desc" type="RichTextLabel" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/Signatures/EmployerMargin/Sign" unique_id=531586924]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 15
+bbcode_enabled = true
+text = "c.setup.frank_signature.desc"
+fit_content = true
+scroll_active = false
+text_direction = 3
+
+[node name="Spacer" type="Control" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/Signatures/EmployerMargin/Sign" unique_id=2031816883]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Signature" type="Label" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/Signatures/EmployerMargin/Sign" unique_id=883266746]
+custom_minimum_size = Vector2(200, 80)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.415686, 0.0253044, 0.135441, 1)
+theme_override_fonts/font = SubResource("FontVariation_2cc7p")
+theme_override_font_sizes/font_size = 31
+text = "c.setup.frank_signature"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Underline" type="HSeparator" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/Signatures/EmployerMargin/Sign" unique_id=1504477549]
+layout_mode = 2
+
+[node name="EmployeeMargin" type="MarginContainer" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/Signatures" unique_id=669831450]
+layout_mode = 2
+
+[node name="Sign" type="VBoxContainer" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/Signatures/EmployeeMargin" unique_id=2121728827]
+layout_mode = 2
+
+[node name="Desc" type="RichTextLabel" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/Signatures/EmployeeMargin/Sign" unique_id=20375357]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 15
+bbcode_enabled = true
+text = "c.setup.user_signature.desc"
+fit_content = true
+scroll_active = false
+text_direction = 3
+
+[node name="Spacer" type="Control" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/Signatures/EmployeeMargin/Sign" unique_id=74309292]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Signature" type="Button" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/Signatures/EmployeeMargin/Sign" unique_id=237647876 groups=["no_click_sound"]]
+custom_minimum_size = Vector2(200, 80)
+layout_mode = 2
+text = "c.setup.user_signature"
+
+[node name="Underline" type="HSeparator" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/Signatures/EmployeeMargin/Sign" unique_id=1899750452]
+layout_mode = 2
+
+[node name="Back" type="Button" parent="." unique_id=529132579]
+layout_mode = 1
+offset_right = 106.0
+offset_bottom = 31.0
+text = "c.menu.back"
+
+[node name="Page" type="AudioStreamPlayer" parent="." unique_id=1328578081]
+stream = ExtResource("5_xac6d")
+volume_db = -16.0
+autoplay = true
+
+[node name="Sign" type="AudioStreamPlayer" parent="." unique_id=83399550]
+stream = ExtResource("6_wf0gh")
+volume_db = -16.0
+
+[node name="Background" type="Node3D" parent="." unique_id=2140117190]
+
+[node name="Camera3D" type="Camera3D" parent="Background" unique_id=178945527]
+transform = Transform3D(1, 0, 0, 0, 0.9781476, 0.2079117, 0, -0.2079117, 0.9781476, 0, 1.125, 2.75)
+fov = 40.0
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Background" unique_id=848182505]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9320438, 1.5322332, 4.4919252)
+light_color = Color(0.91730624, 0.87936515, 0.8454916, 1)
+omni_range = 16.873302
+
+[node name="KitchenBackground" parent="Background" unique_id=506434831 instance=ExtResource("7_k81bu")]
+transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, 0, 0, 0)
+
+[connection signal="pressed" from="ScrollContainer/Control/TextureRect/PaperMargin/Contents/Signatures/EmployeeMargin/Sign/Signature" to="." method="_on_sign_pressed"]
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]

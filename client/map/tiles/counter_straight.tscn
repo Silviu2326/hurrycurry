@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cg084pjthp7tn"]
+
+[ext_resource type="ArrayMesh" uid="uid://btafby3tayv7r" path="res://map/tiles/counter_straight.res" id="1_5ksmf"]
+
+[node name="Counter" type="Node3D" unique_id=264805024]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=9093183]
+mesh = ExtResource("1_5ksmf")

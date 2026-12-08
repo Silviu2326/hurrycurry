@@ -1,0 +1,14 @@
+[package]
+name = "hurrycurry-replay"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+hurrycurry-game-sim = { path = "../game-sim" }
+hurrycurry-locale = { path = "../locale" }
+
+log = "0.4.29"
+anyhow = "1.0.102"
+serde_json = "1.0.149"
+humansize = "2.1.3"
+flate2 = "1.1.9"

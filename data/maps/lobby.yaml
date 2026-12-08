@@ -1,0 +1,90 @@
+# Hurry Curry! - a game about cooking
+# Copyright (C) 2026 Hurry Curry! Contributors
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published by
+# the Free Software Foundation, version 3 of the License only.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+#
+name: Lobby
+score_baseline: 200
+map:
+    - "'*''''''''''''''''''''*''"
+    - "'''''''███████████'''''''"
+    - "'███████....S....███████'"
+    - "'█fff⌷gg...bjd...aa⌷ooZ█'"
+    - "'█.....................█'"
+    - "'█.....................█'"
+    - "'█...21³.........643...█'"
+    - "'‹<..8⌷9....~....2⌷5..>›'"
+    - "'█...7³².........0¹¼...█'"
+    - "'█.....................█'"
+    - "'█.....................█'"
+    - "'█ii⌷⌷gx.........hg⌷eee█'"
+    - "'███████⌷zzp½Gkk⌷███████'"
+    - "'''''''███████████'''''''"
+    - "'''''''''''''''''''''''''"
+
+tiles:
+    #"1": table -i=glass:strawberry-icecream
+    # "2": table -i=plate:seared-patty,sliced-bun,sliced-lettuce,sliced-tomato
+    # "3": table -i=plate:french-fries,seared-steak
+    # "4": table -i=plate:sliced-lettuce,sliced-tomato
+    # "5": table -i=plate:cooked-noodles,tomato-soup,sliced-cheese
+    # "6": table -i=dirty-plate
+    # "7": table -i=plate:pizza:sliced-mushroom,sliced-cheese,tomato-juice
+    # "8": table -i=plate:mushroom-soup
+    "~": floor --chef-spawn
+    ".": floor
+    "'": grass
+    "g": floor counter cutting-board
+    "h": floor counter rolling-board
+    "e": stove -i=pot
+    "f": stove -i=pan
+    "x": floor counter book --button=book
+    "o": oven
+    "a": floor counter -i=foodprocessor
+    "Z": freezer
+    "z": floor counter -i=plate
+    "k": floor counter -i=glass
+    "i": floor counter deep-fryer -i=basket
+    "S": floor screen
+
+    "b": floor button-base button:reject --button=vote-no
+    "j": floor button-base map-selector --button=map-selector
+    "d": floor button-base button:accept --button=vote-yes
+
+    "0": floor crate:rice
+    "1": floor crate:steak
+    "2": floor crate:tomato
+    "3": floor crate:leek
+    "4": floor crate:coconut
+    "5": floor crate:strawberry
+    "6": floor crate:flour
+    "7": floor crate:fish
+    "8": floor crate:cheese
+    "9": floor crate:lettuce
+    "¹": floor crate:mushroom
+    "²": floor crate:potato
+    "³": floor crate:bun
+    "¼": floor crate:noodles
+    "°": floor crate:tomato
+
+    "p": floor crate:plate
+    "G": floor crate:glass
+    "½": floor trash
+    "*": grass tree
+    "⌷": floor counter
+    "█": wall
+
+    "<": floor conveyor --conveyor=-1,0 --conveyor-demands-only
+    ">": floor conveyor --conveyor=1,0 --conveyor-demands-only
+    "‹": counter-window-conveyor --demand-sink
+    "›": counter-window-conveyor --demand-sink

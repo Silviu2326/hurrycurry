@@ -1,0 +1,56 @@
+# Hurry Curry! - a game about cooking
+# Copyright (C) 2026 Hurry Curry! Contributors
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published by
+# the Free Software Foundation, version 3 of the License only.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+#
+name: "Burgers, Inc."
+players: 2
+difficulty: 2
+score_baseline: 300
+hand_count: 2
+use_palettes: [default]
+map:
+    - "'*'''''''''''''''''''''"
+    - "''''██▒▒█▒▒█▒▒█▒▒██'''*"
+    - "''''█hggpp#ALMee##█''''"
+    - "''''█............I█''''"
+    - "''''█...#ppp#....F█''''"
+    - "''''█|██████b....J█''''"
+    - "''''█.sfBC#█b....d█''''"
+    - "''''█......|.....d█''''"
+    - "''''█.####.██wwww██''''"
+    - "--,-|.............|----"
+    - "----|.............|---?"
+    - "'''X█ct...###..c.c█''''"
+    - "''''█ct...ctc..t.t█''''"
+    - "''''▒..........c.c█''''"
+    - "''''█▒█c..tc█||█████''*"
+    - "''''''█t..tc█......█'''"
+    - "*'''''█c....█.cccc.▒'''"
+    - "''''''█c..tc█.tttt.▒''*"
+    - "*'''''█t..tc█.cccc.▒''*"
+    - "''''''█c....|......█'''"
+    - "''''''█▒█▒▒██▒▒█▒▒██'''"
+    - "'*'''''''''''''''''''''"
+    - "''''''''''''''''''''''*"
+
+tiles:
+    ",": path --chef-spawn
+    "w": floor counter-window:red -i=plate
+    "|": floor door:red
+    "█": wall:red
+    "▒": wall-window:red
+
+entities:
+    - !customers
+      scaling_factor: 0.2

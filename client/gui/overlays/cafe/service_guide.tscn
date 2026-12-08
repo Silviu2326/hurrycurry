@@ -1,0 +1,67 @@
+﻿[gd_scene format=3]
+
+[ext_resource type="Script" path="res://gui/overlays/cafe/service_guide.gd" id="script"]
+[ext_resource type="FontFile" path="res://gui/resources/fonts/font-josefin-sans.woff2" id="sans"]
+
+[sub_resource type="FontVariation" id="guide_font"]
+base_font = ExtResource("sans")
+variation_opentype = {2003265652: 600}
+
+[sub_resource type="StyleBoxFlat" id="forest"]
+bg_color = Color(0.09, 0.21, 0.17, 0.98)
+content_margin_left = 12.0
+content_margin_right = 14.0
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_left = 10
+corner_radius_bottom_right = 10
+
+[sub_resource type="StyleBoxFlat" id="key"]
+bg_color = Color(0.99, 0.9, 0.71, 1)
+content_margin_left = 7.0
+content_margin_right = 7.0
+content_margin_top = 3.0
+content_margin_bottom = 2.0
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+
+[node name="ServiceGuide" type="Control"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("script")
+
+[node name="Dock" type="CenterContainer" parent="."]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_top = -65.0
+offset_right = -9.0
+offset_bottom = -8.0
+mouse_filter = 2
+
+[node name="Card" type="PanelContainer" parent="Dock"]
+mouse_filter = 2
+theme_override_styles/panel = SubResource("forest")
+
+[node name="Row" type="HBoxContainer" parent="Dock/Card"]
+mouse_filter = 2
+theme_override_constants/separation = 9
+
+[node name="Key" type="Label" parent="Dock/Card/Row"]
+theme_override_styles/normal = SubResource("key")
+theme_override_colors/font_color = Color(0.17, 0.13, 0.08, 1)
+theme_override_fonts/font = SubResource("guide_font")
+theme_override_font_sizes/font_size = 15
+size_flags_vertical = 4
+
+[node name="Action" type="Label" parent="Dock/Card/Row"]
+theme_override_colors/font_color = Color(1, 0.97, 0.89, 1)
+theme_override_fonts/font = SubResource("guide_font")
+theme_override_font_sizes/font_size = 17

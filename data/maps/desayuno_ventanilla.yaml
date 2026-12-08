@@ -1,0 +1,25 @@
+name: "Desayuno por ventanilla"
+players: 2
+difficulty: 1
+score_baseline: 75
+use_palettes: [default]
+order_groups: [toast]
+map:
+    - "███████████████"
+    - "█.MFeoJ...psh.█"
+    - "█.,...........█"
+    - "█.............█"
+    - "█.##>>>w..#...█"
+    - "█.............█"
+    - "█.X...........█"
+    - "█......tc..ct.█"
+    - "█.............█"
+    - "█████████|█████"
+    - "'''''''''?'''''"
+tiles:
+    ">": "floor conveyor --conveyor=1,0"
+    "w": "floor counter-window"
+entities:
+    - !customers
+      scaling_factor: 0.75
+      spawn_cooldown: 7

@@ -1,0 +1,212 @@
+[gd_scene format=3 uid="uid://b26sufndh0pm5"]
+
+[ext_resource type="Script" uid="uid://dgl836r2uwjfw" path="res://gui/menus/map_selector/map_selector.gd" id="1_37to6"]
+[ext_resource type="Script" uid="uid://byshs20og68tn" path="res://gui/components/smart_margin_container.gd" id="2_5vs08"]
+[ext_resource type="Script" path="res://gui/menus/map_selector/kitchen_village.gd" id="village"]
+[ext_resource type="PackedScene" path="res://gui/menus/map_selector/map_list_item.tscn" id="card"]
+
+[sub_resource type="StyleBoxFlat" id="Paper"]
+bg_color = Color(0.99, 0.94, 0.85, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_left = 20
+corner_radius_bottom_right = 20
+
+[sub_resource type="StyleBoxFlat" id="FilterIdle"]
+bg_color = Color(0.98, 0.87, 0.77, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_left = 15
+corner_radius_bottom_right = 15
+content_margin_left = 18.0
+content_margin_right = 18.0
+content_margin_top = 8.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="FilterOver"]
+bg_color = Color(1, 0.81, 0.72, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_left = 15
+corner_radius_bottom_right = 15
+content_margin_left = 18.0
+content_margin_right = 18.0
+content_margin_top = 8.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="FilterSelected"]
+bg_color = Color(0.38, 0.15, 0.21, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_left = 15
+corner_radius_bottom_right = 15
+content_margin_left = 18.0
+content_margin_right = 18.0
+content_margin_top = 8.0
+content_margin_bottom = 8.0
+
+[node name="MapSelector" type="Control" unique_id=510306535]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_37to6")
+support_anim = false
+
+[node name="OuterMargin" type="MarginContainer" parent="." unique_id=869412596]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 22
+script = ExtResource("2_5vs08")
+
+[node name="Panel" type="Panel" parent="OuterMargin" unique_id=1557970649]
+layout_mode = 2
+
+theme_override_styles/panel = SubResource("Paper")
+
+[node name="InnerMargin" type="MarginContainer" parent="OuterMargin/Panel" unique_id=2023236197]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 22
+
+[node name="VBoxContainer" type="VBoxContainer" parent="OuterMargin/Panel/InnerMargin" unique_id=2137087020]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="OuterMargin/Panel/InnerMargin/VBoxContainer"]
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="OuterMargin/Panel/InnerMargin/VBoxContainer/Header"]
+size_flags_horizontal = 3
+text = "c.map.village"
+theme_override_colors/font_color = Color(0.38, 0.15, 0.21, 1)
+theme_override_font_sizes/font_size = 34
+
+[node name="Duo" type="Button" parent="OuterMargin/Panel/InnerMargin/VBoxContainer/Header"]
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(0.29, 0.13, 0.15, 1)
+theme_override_colors/font_hover_color = Color(0.29, 0.13, 0.15, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.97, 0.9, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 0.97, 0.9, 1)
+theme_override_styles/normal = SubResource("FilterIdle")
+theme_override_styles/hover = SubResource("FilterOver")
+theme_override_styles/pressed = SubResource("FilterSelected")
+theme_override_styles/hover_pressed = SubResource("FilterSelected")
+toggle_mode = true
+text = "c.map.duo"
+
+[node name="All" type="Button" parent="OuterMargin/Panel/InnerMargin/VBoxContainer/Header"]
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(0.29, 0.13, 0.15, 1)
+theme_override_colors/font_hover_color = Color(0.29, 0.13, 0.15, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.97, 0.9, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 0.97, 0.9, 1)
+theme_override_styles/normal = SubResource("FilterIdle")
+theme_override_styles/hover = SubResource("FilterOver")
+theme_override_styles/pressed = SubResource("FilterSelected")
+theme_override_styles/hover_pressed = SubResource("FilterSelected")
+toggle_mode = true
+text = "c.map.all_kitchens"
+
+[node name="Back" type="Button" parent="OuterMargin/Panel/InnerMargin/VBoxContainer/Header"]
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(0.29, 0.13, 0.15, 1)
+theme_override_colors/font_hover_color = Color(0.29, 0.13, 0.15, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.97, 0.9, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 0.97, 0.9, 1)
+theme_override_styles/normal = SubResource("FilterIdle")
+theme_override_styles/hover = SubResource("FilterOver")
+theme_override_styles/pressed = SubResource("FilterSelected")
+theme_override_styles/hover_pressed = SubResource("FilterSelected")
+text = "c.menu.back"
+
+[node name="View" type="Control" parent="OuterMargin/Panel/InnerMargin/VBoxContainer"]
+size_flags_vertical = 3
+unique_name_in_owner = true
+clip_contents = true
+mouse_default_cursor_shape = 2
+
+[node name="Frame" type="SubViewportContainer" parent="OuterMargin/Panel/InnerMargin/VBoxContainer/View"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+stretch = true
+mouse_filter = 2
+
+[node name="Window" type="SubViewport" parent="OuterMargin/Panel/InnerMargin/VBoxContainer/View/Frame"]
+own_world_3d = true
+handle_input_locally = false
+gui_disable_input = true
+msaa_3d = 1
+
+[node name="Village" type="Node3D" parent="OuterMargin/Panel/InnerMargin/VBoxContainer/View/Frame/Window"]
+unique_name_in_owner = true
+script = ExtResource("village")
+
+[node name="Stops" type="HBoxContainer" parent="OuterMargin/Panel/InnerMargin/VBoxContainer"]
+theme_override_constants/separation = 8
+
+[node name="Prev" type="Button" parent="OuterMargin/Panel/InnerMargin/VBoxContainer/Stops"]
+unique_name_in_owner = true
+focus_mode = 0
+theme_override_colors/font_color = Color(0.29, 0.13, 0.15, 1)
+theme_override_colors/font_hover_color = Color(0.29, 0.13, 0.15, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.97, 0.9, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 0.97, 0.9, 1)
+theme_override_styles/normal = SubResource("FilterIdle")
+theme_override_styles/hover = SubResource("FilterOver")
+theme_override_styles/pressed = SubResource("FilterSelected")
+theme_override_styles/hover_pressed = SubResource("FilterSelected")
+text = "‹"
+theme_override_font_sizes/font_size = 32
+
+[node name="Current" parent="OuterMargin/Panel/InnerMargin/VBoxContainer/Stops" instance=ExtResource("card")]
+unique_name_in_owner = true
+
+[node name="Next" type="Button" parent="OuterMargin/Panel/InnerMargin/VBoxContainer/Stops"]
+unique_name_in_owner = true
+focus_mode = 0
+theme_override_colors/font_color = Color(0.29, 0.13, 0.15, 1)
+theme_override_colors/font_hover_color = Color(0.29, 0.13, 0.15, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.97, 0.9, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 0.97, 0.9, 1)
+theme_override_styles/normal = SubResource("FilterIdle")
+theme_override_styles/hover = SubResource("FilterOver")
+theme_override_styles/pressed = SubResource("FilterSelected")
+theme_override_styles/hover_pressed = SubResource("FilterSelected")
+text = "›"
+theme_override_font_sizes/font_size = 32
+
+[node name="Enter" type="Button" parent="OuterMargin/Panel/InnerMargin/VBoxContainer/Stops"]
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(1, 0.97, 0.9, 1)
+theme_override_colors/font_hover_color = Color(0.29, 0.13, 0.15, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.97, 0.9, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 0.97, 0.9, 1)
+theme_override_styles/normal = SubResource("FilterSelected")
+theme_override_styles/hover = SubResource("FilterOver")
+theme_override_styles/pressed = SubResource("FilterSelected")
+theme_override_styles/hover_pressed = SubResource("FilterSelected")
+text = "c.map.enter_kitchen"
+
+[node name="Hint" type="Label" parent="OuterMargin/Panel/InnerMargin/VBoxContainer"]
+unique_name_in_owner = true
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.38, 0.2, 0.23, 1)
+text = "c.map.village_keys"

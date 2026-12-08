@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dom5n7h7l7sr8"]
+
+[ext_resource type="PackedScene" path="res://assets/kenney-food-kit/fish.glb" id="1_kenney"]
+
+[node name="Fish" type="Node3D" unique_id=291512971]
+
+[node name="Mesh" parent="." instance=ExtResource("1_kenney")]
+scale = Vector3(0.65, 0.65, 0.65)

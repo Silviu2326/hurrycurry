@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://bdggwo8un3mys"]
+
+[ext_resource type="Script" uid="uid://d1jive3atu4k7" path="res://gui/menus/book/book.gd" id="1_gyisx"]
+[ext_resource type="Material" uid="uid://beea1pc5nt67r" path="res://gui/resources/materials/dark_blur_material.tres" id="2_0j5mt"]
+[ext_resource type="FontVariation" uid="uid://cl6m4hqsnrpav" path="res://gui/resources/fonts/sansita-swashed-bold.tres" id="2_blsld"]
+[ext_resource type="Texture2D" uid="uid://35rd5gamtyqm" path="res://gui/resources/icons/arrow.svg" id="2_x03iu"]
+[ext_resource type="FontFile" uid="uid://5ixo6b3bd3km" path="res://gui/resources/fonts/font-josefin-sans.woff2" id="3_5pkoa"]
+[ext_resource type="Texture2D" uid="uid://j75dbytlbju" path="res://gui/resources/icons/arrow_pressed.svg" id="3_raafv"]
+[ext_resource type="Texture2D" uid="uid://b33qmctbpf48g" path="res://gui/resources/icons/arrow_hover.svg" id="4_ee6vw"]
+[ext_resource type="Texture2D" uid="uid://by3qsrpxnfq4w" path="res://gui/resources/icons/arrow_focus.svg" id="5_0j5mt"]
+[ext_resource type="StyleBox" uid="uid://de80aw86emnql" path="res://gui/resources/style/square_panel_override.tres" id="5_5pkoa"]
+[ext_resource type="StyleBox" uid="uid://bqhs5wtdp2oax" path="res://gui/resources/style/paper_panel_style.tres" id="6_raafv"]
+[ext_resource type="Script" uid="uid://cmncjc06kadpe" path="res://gui/components/blur_setup.gd" id="7_ee6vw"]
+
+[sub_resource type="FontVariation" id="FontVariation_ns2fj"]
+base_font = ExtResource("2_blsld")
+
+[sub_resource type="FontVariation" id="FontVariation_wsg84"]
+base_font = ExtResource("3_5pkoa")
+variation_opentype = {
+2003265652: 300
+}
+
+[node name="Book" type="Control" unique_id=2012988471]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gyisx")
+title_font = SubResource("FontVariation_ns2fj")
+default_font = SubResource("FontVariation_wsg84")
+support_anim = false
+
+[node name="Panel" type="Panel" parent="." unique_id=172674263]
+material = ExtResource("2_0j5mt")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = ExtResource("5_5pkoa")
+script = ExtResource("7_ee6vw")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=782381175]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Margin" unique_id=1771124708]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Margin/VBoxContainer" unique_id=410074371]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Previous" type="TextureButton" parent="Margin/VBoxContainer/HBoxContainer" unique_id=1963804769]
+layout_mode = 2
+focus_neighbor_right = NodePath("../Next")
+texture_normal = ExtResource("2_x03iu")
+texture_pressed = ExtResource("3_raafv")
+texture_hover = ExtResource("4_ee6vw")
+texture_disabled = ExtResource("3_raafv")
+texture_focused = ExtResource("5_0j5mt")
+stretch_mode = 3
+flip_h = true
+
+[node name="First" type="HBoxContainer" parent="Margin/VBoxContainer/HBoxContainer" unique_id=418992738]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PanelContainer" type="PanelContainer" parent="Margin/VBoxContainer/HBoxContainer/First" unique_id=1651447616]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = ExtResource("6_raafv")
+
+[node name="MarginContainer" type="MarginContainer" parent="Margin/VBoxContainer/HBoxContainer/First/PanelContainer" unique_id=1382780384]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="Second" type="HBoxContainer" parent="Margin/VBoxContainer/HBoxContainer" unique_id=1289010064]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PanelContainer" type="PanelContainer" parent="Margin/VBoxContainer/HBoxContainer/Second" unique_id=1634660876]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = ExtResource("6_raafv")
+
+[node name="MarginContainer" type="MarginContainer" parent="Margin/VBoxContainer/HBoxContainer/Second/PanelContainer" unique_id=455360074]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="Next" type="TextureButton" parent="Margin/VBoxContainer/HBoxContainer" unique_id=1006389953]
+layout_mode = 2
+focus_neighbor_left = NodePath("../Previous")
+texture_normal = ExtResource("2_x03iu")
+texture_pressed = ExtResource("3_raafv")
+texture_hover = ExtResource("4_ee6vw")
+texture_disabled = ExtResource("3_raafv")
+texture_focused = ExtResource("5_0j5mt")
+stretch_mode = 3
+
+[node name="Back" type="Button" parent="Margin/VBoxContainer" unique_id=179541791]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "c.menu.back"
+
+[connection signal="pressed" from="Margin/VBoxContainer/HBoxContainer/Previous" to="." method="_on_previous_pressed"]
+[connection signal="pressed" from="Margin/VBoxContainer/HBoxContainer/Next" to="." method="_on_next_pressed"]
+[connection signal="pressed" from="Margin/VBoxContainer/Back" to="." method="_on_back_pressed"]

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://ctuxsfv7rcqb4"]
+
+[ext_resource type="ArrayMesh" uid="uid://caf1m4egynwvn" path="res://map/tiles/table.res" id="1_ycvmt"]
+
+[node name="Table" type="Node3D" unique_id=1328090581]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1607758610]
+mesh = ExtResource("1_ycvmt")

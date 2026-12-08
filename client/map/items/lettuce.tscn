@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cuf8vwqk6xujk"]
+
+[ext_resource type="ArrayMesh" uid="uid://cyomlupimgm43" path="res://map/items/lettuce.res" id="1_axcdp"]
+
+[node name="Lettuce" type="Node3D" unique_id=337328089]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1106316228]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+mesh = ExtResource("1_axcdp")

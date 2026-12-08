@@ -1,0 +1,18 @@
+[package]
+name = "hurrycurry-game-sim"
+version = "4.0.0"
+edition = "2024"
+
+[dependencies]
+hurrycurry-game-core = {path = "../game-core"}
+hurrycurry-bot = {path = "../bot"}
+hurrycurry-data = {path = "../data"}
+hurrycurry-locale = {path = "../locale"}
+
+log = "0.4.29"
+rand = "0.10.1"
+anyhow = "1.0.102"
+
+[features]
+debug_events = ["hurrycurry-bot/debug_events"]
+fast_recipes = ["hurrycurry-data/fast_recipes"]

@@ -1,0 +1,64 @@
+# Hurry Curry! _ a game about cooking
+# Copyright (C) 2025 Hurry Curry! contributors
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published by
+# the =ree Software =oundation, version 3 of the License only.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or =ITNESS =OR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+#
+name: "Souping"
+players: 4
+difficulty: 2
+score-baseline: 400
+hand-count: 2
+use_palettes: [default]
+map:
+    - "'*''*''*''*''*''--?---''*''*''*''*''*'"
+    - "______________________________________"
+    - "______________________________________"
+    - "______________________________________"
+    - "'===============------==============='"
+    - "'='''''''''''''=------='''''''''''''='"
+    - "'=''*''*''*''*'=------='*''*''*''*''='"
+    - "'='''''''''''''=------='''''''''''''='"
+    - "'='*'''''=======------======='''''*'='"
+    - "'='''''''=------------------='''''''='"
+    - "'='''█▒▒▒▒█||█▒▒▒█||█▒▒▒█||█▒▒▒▒█'''='"
+    - "'='*'▒xc......................cx▒'*'='"
+    - "'='''▒tc......................ct▒'''='"
+    - "'='''▒Dc......................cD▒'''='"
+    - "'='*'▒tc.cccccccccccccccccccc.ct▒'*'='"
+    - "'='''█...txttxtttxttxtttxttxt...█===='"
+    - "'='''█..........................|--~--"
+    - "'='''▒..........................|-----"
+    - "'='''█..pPppppsPPsppsPPsppppPp..█===='"
+    - "'='*'▒..........................▒'*'='"
+    - "'='''█X........................X█'''='"
+    - "'='''▒h#F#aaaffaaaffaaaffaaa#F#h▒'''='"
+    - "'='*'█▒▒██▒▒▒██▒▒▒██▒▒▒██▒▒▒██▒▒█'*'='"
+    - "'=''''''''''''''''''''''''''''''''''='"
+    - "'=''''''''''''''''''''''''''''''''''='"
+    - "'='*''''''''''''''''''''''''''''''*'='"
+    - "'===================================='"
+    - "''''''''''''''''''''''''''''''''''''''"
+
+tiles:
+    "D": floor table -i=dirty-plate
+    "x": floor table -i=plate
+    "P": counter -i=dirty-plate
+    "~": path --chef-spawn
+    "|": floor door:red
+    "█": wall:red
+    "▒": wall-window:red
+
+entities:
+    - !customers
+      scaling-factor: 1
+      spawn-cooldown: 1

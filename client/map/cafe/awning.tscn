@@ -1,0 +1,83 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://map/cafe/awning_breeze.gdshader" id="breeze"]
+
+[ext_resource type="ArrayMesh" path="res://map/cafe/models/toldo.obj" id="canvas"]
+
+[sub_resource type="StandardMaterial3D" id="oak"]
+albedo_color = Color(0.67059, 0.40784, 0.27451, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="bronze"]
+albedo_color = Color(0.76471, 0.59216, 0.34902, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="cream"]
+albedo_color = Color(1, 0.94118, 0.82353, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="wine"]
+albedo_color = Color(0.66667, 0.29412, 0.27451, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="glass"]
+albedo_color = Color(0.51373, 0.66667, 0.61176, 1)
+roughness = 0.84
+
+[sub_resource type="BoxMesh" id="BoxMesh"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="Linen"]
+shader = ExtResource("breeze")
+
+[node name="BakeryWindow" type="Node3D"]
+
+[node name="Sash" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.53, 0)
+scale = Vector3(3.12, 1.1, 0.12)
+mesh = SubResource("BoxMesh")
+material_override = SubResource("oak")
+
+[node name="Glass" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.54, 0.075)
+scale = Vector3(2.99, 0.95, 0.04)
+mesh = SubResource("BoxMesh")
+material_override = SubResource("glass")
+
+[node name="Mullion0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.75, 0.54, 0.113)
+scale = Vector3(0.045, 0.96, 0.05)
+mesh = SubResource("BoxMesh")
+material_override = SubResource("cream")
+
+[node name="Mullion1" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.54, 0.113)
+scale = Vector3(0.045, 0.96, 0.05)
+mesh = SubResource("BoxMesh")
+material_override = SubResource("cream")
+
+[node name="Mullion2" type="MeshInstance3D" parent="."]
+position = Vector3(0.75, 0.54, 0.113)
+scale = Vector3(0.045, 0.96, 0.05)
+mesh = SubResource("BoxMesh")
+material_override = SubResource("cream")
+
+[node name="Crossbar" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.56, 0.11)
+scale = Vector3(3.01, 0.047, 0.05)
+mesh = SubResource("BoxMesh")
+material_override = SubResource("cream")
+
+[node name="Sill" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.015, 0.12)
+scale = Vector3(3.26, 0.11, 0.28)
+mesh = SubResource("BoxMesh")
+material_override = SubResource("bronze")
+
+[node name="Awning" type="Node3D" parent="."]
+position = Vector3(0, 1.17, -0.03)
+rotation = Vector3(0, 0, 0)
+
+[node name="StripedCanvas" type="MeshInstance3D" parent="Awning"]
+mesh = ExtResource("canvas")
+material_override = SubResource("Linen")

@@ -1,0 +1,30 @@
+name: "El gran servicio"
+players: 4
+difficulty: 3
+score_baseline: 120
+use_palettes: [default]
+map:
+    - "███████████████████"
+    - "█.ABCDEFGHIJKLMNY.█"
+    - "█O.,.............a█"
+    - "█P...............b█"
+    - "█Q...p##...##p...d█"
+    - "█R...............u█"
+    - "█e...............o█"
+    - "█s...............r█"
+    - "█f...............h█"
+    - "█..tc..tc..tc..tc.█"
+    - "█Z................█"
+    - "█████████|█████████"
+    - "'''''''''?'''''''''"
+tiles:
+    "Z": "floor crate:bacon"
+    "Y": "floor crate:egg"
+    "N": "floor crate:rolled-dough"
+    "O": "floor crate:avocado"
+    "P": "floor crate:carrot"
+    "Q": "floor crate:paprika"
+    "R": "floor counter -i=glass"
+entities:
+    - !customers
+      scaling_factor: 0.5

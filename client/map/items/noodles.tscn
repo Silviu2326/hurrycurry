@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cfc4wyxsgtnuy"]
+
+[ext_resource type="ArrayMesh" uid="uid://c7nmboj44jn7a" path="res://map/items/noodles.res" id="1_7j6yk"]
+
+[node name="Noodles" type="Node3D" unique_id=32514619]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1535551693]
+transform = Transform3D(0.378, 0, 0, 0, 0.378, 0, 0, 0, 0.378, -0.027, 0, 0.095)
+mesh = ExtResource("1_7j6yk")

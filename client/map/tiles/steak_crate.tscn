@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cyi73ubyehy37"]
+
+[ext_resource type="ArrayMesh" uid="uid://bdsqnesyjl3kv" path="res://map/tiles/steak_crate.res" id="1_ewp50"]
+
+[node name="SteakCrate" type="Node3D" unique_id=766152255]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=432520379]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+mesh = ExtResource("1_ewp50")

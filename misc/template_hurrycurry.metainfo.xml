@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+    <id>org.metamuffin.hurrycurry.client</id>
+
+    <name>Hurry Curry!</name>
+    <summary>Multiplayer co-op cooking game</summary>
+
+    <developer id="org.metamuffin.hurrycurry">
+        <name>The Hurry Curry! contributors</name>
+    </developer>
+
+    <metadata_license>CC-BY-SA-4.0</metadata_license>
+    <project_license>AGPL-3.0-only</project_license>
+
+    <branding>
+        <color type="primary" scheme_preference="light">#f4a570</color>
+        <color type="primary" scheme_preference="dark">#e38242</color>
+    </branding>
+
+    <supports>
+        <control>pointing</control>
+        <control>keyboard</control>
+        <control>touch</control>
+        <control>gamepad</control>
+    </supports>
+
+    <recommends>
+        <internet>always</internet>
+    </recommends>
+
+    <description>
+        <p xml:lang="LANG">i.abstract</p>
+        <p xml:lang="LANG">i.gameplay_overview</p>
+    </description>
+
+    <launchable type="desktop-id">org.metamuffin.hurrycurry.client.desktop</launchable>
+
+    <url type="homepage">https://hurrycurry.org/</url>
+    <url type="bugtracker">https://codeberg.org/hurrycurry/hurrycurry/issues</url>
+    <!-- <url type="help">https://codeberg.org/hurrycurry/hurrycurry/wiki</url> -->
+    <url type="vcs-browser">https://codeberg.org/hurrycurry/hurrycurry</url>
+    <url type="contribute">https://codeberg.org/hurrycurry/hurrycurry</url>
+    <url type="translate">https://translate.codeberg.org/engage/hurrycurry/</url>
+
+    <categories>
+        <category>Game</category>
+    </categories>
+
+    <screenshots>
+        <screenshot type="default"><image>https://hurrycurry.org/assets/images/screenshot-2-hq.webp</image></screenshot>
+        <screenshot><image>https://hurrycurry.org/assets/images/screenshot-1-hq.webp</image></screenshot>
+        <screenshot><image>https://hurrycurry.org/assets/images/screenshot-3-hq.webp</image></screenshot>
+        <screenshot><image>https://hurrycurry.org/assets/images/screenshot-4-hq.webp</image></screenshot>
+    </screenshots>
+
+    <content_rating type="oars-1.1">
+        <content_attribute id="social-chat">intense</content_attribute>
+    </content_rating>
+
+    CHANGELOG
+</component>

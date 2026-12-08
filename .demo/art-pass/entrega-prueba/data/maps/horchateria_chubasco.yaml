@@ -1,0 +1,25 @@
+name: "Heladería del chaparrón"
+players: 2
+difficulty: 2
+score_baseline: 90
+use_palettes: [default]
+order_groups: [icecream, drinks]
+map:
+    - "███████████████"
+    - "█.BCFff..ugg..█"
+    - "█.,...........█"
+    - "█.............█"
+    - "█..###...g#s..█"
+    - "█.............█"
+    - "█.h.........X.█"
+    - "█.............█"
+    - "█.tc.tc..ct.ct█"
+    - "█.............█"
+    - "███████|███████"
+    - "'''''''?'''''''"
+entities:
+    - !customers
+      scaling_factor: 0.5
+      spawn_cooldown: 7
+      rush_effect: rain
+    - !environment_effect { name: rain, on: 18, off: 32 }

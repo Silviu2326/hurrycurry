@@ -1,0 +1,24 @@
+name: "Del huerto al plato"
+players: 2
+difficulty: 1
+score_baseline: 80
+use_palettes: [default]
+order_groups: [salad]
+map:
+    - "█████▒▒█▒▒█████"
+    - "█.IF.K...NPQ..█"
+    - "█.............█"
+    - "█e..###.###..e█"
+    - "█.......,.....█"
+    - "█p...pp.pp...s█"
+    - "█.............█"
+    - "█X.tc.....ct.h█"
+    - "███▒███|███▒███"
+    - "'''''''?'''''''"
+tiles:
+    "N": "floor crate:avocado"
+    "P": "floor crate:carrot"
+    "Q": "floor crate:paprika"
+entities:
+    - !customers
+      scaling_factor: 0.5

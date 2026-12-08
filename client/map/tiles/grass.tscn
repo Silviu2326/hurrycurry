@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bi6o7lbvhunj1"]
+
+[ext_resource type="ArrayMesh" uid="uid://dyu8iuolwqr5l" path="res://map/tiles/grass.res" id="1_pjjrj"]
+
+[node name="Grass" type="Node3D" unique_id=380813708]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=714753882]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+mesh = ExtResource("1_pjjrj")

@@ -1,0 +1,121 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://map/cafe/sparrow.gd" id="1_sparrow"]
+
+[sub_resource type="StandardMaterial3D" id="feathers"]
+albedo_color = Color(0.39216, 0.27843, 0.22353, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="wing_feathers"]
+albedo_color = Color(0.31765, 0.21961, 0.18039, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="breast"]
+albedo_color = Color(0.87843, 0.79216, 0.64314, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="beak_feet"]
+albedo_color = Color(0.83922, 0.49412, 0.24706, 1)
+roughness = 0.86
+
+[sub_resource type="StandardMaterial3D" id="eye"]
+albedo_color = Color(0.10588, 0.08235, 0.07059, 1)
+roughness = 0.62
+
+[sub_resource type="SphereMesh" id="SphereMesh"]
+radius = 0.5
+height = 1.0
+radial_segments = 14
+rings = 8
+
+[sub_resource type="CylinderMesh" id="ConeMesh"]
+top_radius = 0.0
+bottom_radius = 0.5
+height = 1.0
+radial_segments = 8
+
+[node name="Sparrow" type="Node3D"]
+scale = Vector3(1.15, 1.15, 1.15)
+script = ExtResource("1_sparrow")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+position = Vector3(-0.015, 0.16, 0)
+scale = Vector3(0.32, 0.23, 0.21)
+mesh = SubResource("SphereMesh")
+material_override = SubResource("feathers")
+
+[node name="Breast" type="MeshInstance3D" parent="."]
+position = Vector3(0.04, 0.12, 0.105)
+scale = Vector3(0.2, 0.16, 0.045)
+mesh = SubResource("SphereMesh")
+material_override = SubResource("breast")
+
+[node name="Head" type="MeshInstance3D" parent="."]
+position = Vector3(0.125, 0.275, 0)
+scale = Vector3(0.17, 0.16, 0.17)
+mesh = SubResource("SphereMesh")
+material_override = SubResource("feathers")
+
+[node name="EyeNear" type="MeshInstance3D" parent="."]
+position = Vector3(0.175, 0.29, 0.078)
+scale = Vector3(0.025, 0.025, 0.025)
+mesh = SubResource("SphereMesh")
+material_override = SubResource("eye")
+
+[node name="EyeFar" type="MeshInstance3D" parent="."]
+position = Vector3(0.175, 0.29, -0.078)
+scale = Vector3(0.025, 0.025, 0.025)
+mesh = SubResource("SphereMesh")
+material_override = SubResource("eye")
+
+[node name="Beak" type="MeshInstance3D" parent="."]
+position = Vector3(0.265, 0.245, 0)
+rotation = Vector3(0, 0, -1.5708)
+scale = Vector3(0.055, 0.13, 0.055)
+mesh = SubResource("ConeMesh")
+material_override = SubResource("beak_feet")
+
+[node name="WingNear" type="MeshInstance3D" parent="."]
+position = Vector3(-0.025, 0.19, 0.105)
+scale = Vector3(0.2, 0.095, 0.055)
+mesh = SubResource("SphereMesh")
+material_override = SubResource("wing_feathers")
+
+[node name="WingFar" type="MeshInstance3D" parent="."]
+position = Vector3(-0.025, 0.19, -0.105)
+scale = Vector3(0.2, 0.095, 0.055)
+mesh = SubResource("SphereMesh")
+material_override = SubResource("wing_feathers")
+
+[node name="Tail0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.19, 0.15, 0)
+rotation = Vector3(0, 0, 1.5708)
+scale = Vector3(0.035, 0.17, 0.035)
+mesh = SubResource("ConeMesh")
+material_override = SubResource("wing_feathers")
+
+[node name="TailNear" type="MeshInstance3D" parent="."]
+position = Vector3(-0.18, 0.15, 0.035)
+rotation = Vector3(0, 0, 1.5708)
+scale = Vector3(0.03, 0.14, 0.03)
+mesh = SubResource("ConeMesh")
+material_override = SubResource("feathers")
+
+[node name="TailFar" type="MeshInstance3D" parent="."]
+position = Vector3(-0.18, 0.15, -0.035)
+rotation = Vector3(0, 0, 1.5708)
+scale = Vector3(0.03, 0.14, 0.03)
+mesh = SubResource("ConeMesh")
+material_override = SubResource("feathers")
+
+[node name="FootNear" type="MeshInstance3D" parent="."]
+position = Vector3(0.025, 0.035, 0.055)
+scale = Vector3(0.018, 0.07, 0.018)
+mesh = SubResource("ConeMesh")
+material_override = SubResource("beak_feet")
+
+[node name="FootFar" type="MeshInstance3D" parent="."]
+position = Vector3(0.025, 0.035, -0.055)
+scale = Vector3(0.018, 0.07, 0.018)
+mesh = SubResource("ConeMesh")
+material_override = SubResource("beak_feet")

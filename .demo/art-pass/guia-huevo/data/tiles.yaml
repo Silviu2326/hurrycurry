@@ -1,0 +1,27 @@
+# e | interactable when empty
+# c | collider
+# a | all items placable
+# x | exclusive to items used in recipes
+# W | avoid walking over them (bots)
+
+book: e
+button-base: c
+conveyor: ac
+counter-window: ac
+wall-window: c
+counter: ac
+counter-window-conveyor: ac
+crate: cx
+deep-fryer: x
+freezer: cx
+lamp: c
+oven: cx
+screen: c
+stove: ac
+table: ac
+trash: cx
+tree: c
+wall: c
+fence: c
+chair: W
+grass: W

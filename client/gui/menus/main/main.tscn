@@ -1,0 +1,205 @@
+[gd_scene format=3 uid="uid://dbj8508whxgwv"]
+
+[ext_resource type="Script" path="res://gui/menus/main/main.gd" id="script"]
+[ext_resource type="Texture2D" path="res://gui/menus/main/cafe.png" id="art"]
+[ext_resource type="FontFile" path="res://gui/resources/fonts/font-sansita-swashed.woff2" id="font"]
+[ext_resource type="Script" path="res://gui/components/smart_margin_container.gd" id="safe"]
+
+[sub_resource type="AtlasTexture" id="kitchen"]
+atlas = ExtResource("art")
+region = Rect2(520, 0, 1152, 941)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="sign"]
+atlas = ExtResource("art")
+region = Rect2(0, 0, 518, 360)
+filter_clip = true
+
+[sub_resource type="StyleBoxFlat" id="tomato"]
+bg_color = Color(0.68, 0.19, 0.09, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+border_width_bottom = 4
+border_color = Color(0.35, 0.19, 0.11, 0.6)
+
+[sub_resource type="StyleBoxFlat" id="tomato_hover"]
+bg_color = Color(0.78, 0.23, 0.10, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+border_width_bottom = 4
+border_color = Color(0.35, 0.19, 0.11, 0.6)
+
+[sub_resource type="StyleBoxFlat" id="cream"]
+bg_color = Color(0.96, 0.85, 0.66, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+border_width_bottom = 4
+border_color = Color(0.35, 0.19, 0.11, 0.6)
+
+[sub_resource type="StyleBoxFlat" id="cream_hover"]
+bg_color = Color(1, 0.93, 0.78, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+border_width_bottom = 4
+border_color = Color(0.35, 0.19, 0.11, 0.6)
+
+[node name="MainMenu" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("script")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.055, 0.20, 0.17, 1)
+mouse_filter = 2
+
+[node name="Kitchen" type="TextureRect" parent="."]
+anchor_left = 0.31
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = SubResource("kitchen")
+expand_mode = 1
+stretch_mode = 6
+mouse_filter = 2
+
+[node name="side" type="MarginContainer" parent="."]
+anchor_right = 0.31
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 18
+script = ExtResource("safe")
+
+[node name="options" type="VBoxContainer" parent="side"]
+theme_override_constants/separation = 12
+
+[node name="Title" type="TextureRect" parent="side/options"]
+texture = SubResource("sign")
+expand_mode = 1
+stretch_mode = 5
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="first" type="VBoxContainer" parent="side/options"]
+theme_override_constants/separation = 12
+
+[node name="play" type="Button" parent="side/options/first"]
+text = "c.cafe.play"
+custom_minimum_size = Vector2(0, 68)
+theme_override_styles/normal = SubResource("tomato")
+theme_override_styles/hover = SubResource("tomato_hover")
+theme_override_styles/pressed = SubResource("tomato_hover")
+theme_override_colors/font_color = Color(1, 0.96, 0.84, 1)
+theme_override_colors/font_focus_color = Color(1, 0.96, 0.84, 1)
+theme_override_colors/font_hover_color = Color(1, 0.96, 0.84, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.96, 0.84, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 0.96, 0.84, 1)
+theme_override_font_sizes/font_size = 34
+theme_override_fonts/font = ExtResource("font")
+
+[node name="chef" type="Button" parent="side/options/first"]
+text = "c.cafe.chef"
+custom_minimum_size = Vector2(0, 56)
+theme_override_styles/normal = SubResource("cream")
+theme_override_styles/hover = SubResource("cream_hover")
+theme_override_styles/pressed = SubResource("cream_hover")
+theme_override_colors/font_color = Color(0.05, 0.19, 0.16, 1)
+theme_override_colors/font_focus_color = Color(0.05, 0.19, 0.16, 1)
+theme_override_colors/font_hover_color = Color(0.05, 0.19, 0.16, 1)
+theme_override_colors/font_pressed_color = Color(0.05, 0.19, 0.16, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.05, 0.19, 0.16, 1)
+theme_override_font_sizes/font_size = 24
+
+[node name="settings" type="Button" parent="side/options/first"]
+text = "c.menu.settings"
+custom_minimum_size = Vector2(0, 56)
+theme_override_styles/normal = SubResource("cream")
+theme_override_styles/hover = SubResource("cream_hover")
+theme_override_styles/pressed = SubResource("cream_hover")
+theme_override_colors/font_color = Color(0.05, 0.19, 0.16, 1)
+theme_override_colors/font_focus_color = Color(0.05, 0.19, 0.16, 1)
+theme_override_colors/font_hover_color = Color(0.05, 0.19, 0.16, 1)
+theme_override_colors/font_pressed_color = Color(0.05, 0.19, 0.16, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.05, 0.19, 0.16, 1)
+theme_override_font_sizes/font_size = 24
+
+[node name="modes" type="VBoxContainer" parent="side/options"]
+visible = false
+theme_override_constants/separation = 12
+
+[node name="join" type="Button" parent="side/options/modes"]
+text = "c.cafe.join"
+custom_minimum_size = Vector2(0, 68)
+theme_override_styles/normal = SubResource("tomato")
+theme_override_styles/hover = SubResource("tomato_hover")
+theme_override_styles/pressed = SubResource("tomato_hover")
+theme_override_colors/font_color = Color(1, 0.96, 0.84, 1)
+theme_override_colors/font_focus_color = Color(1, 0.96, 0.84, 1)
+theme_override_colors/font_hover_color = Color(1, 0.96, 0.84, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.96, 0.84, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 0.96, 0.84, 1)
+theme_override_font_sizes/font_size = 34
+theme_override_fonts/font = ExtResource("font")
+
+[node name="host" type="Button" parent="side/options/modes"]
+text = "c.cafe.host"
+custom_minimum_size = Vector2(0, 56)
+theme_override_styles/normal = SubResource("cream")
+theme_override_styles/hover = SubResource("cream_hover")
+theme_override_styles/pressed = SubResource("cream_hover")
+theme_override_colors/font_color = Color(0.05, 0.19, 0.16, 1)
+theme_override_colors/font_focus_color = Color(0.05, 0.19, 0.16, 1)
+theme_override_colors/font_hover_color = Color(0.05, 0.19, 0.16, 1)
+theme_override_colors/font_pressed_color = Color(0.05, 0.19, 0.16, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.05, 0.19, 0.16, 1)
+theme_override_font_sizes/font_size = 24
+
+[node name="back" type="Button" parent="side/options/modes"]
+text = "c.menu.back"
+custom_minimum_size = Vector2(0, 56)
+theme_override_styles/normal = SubResource("cream")
+theme_override_styles/hover = SubResource("cream_hover")
+theme_override_styles/pressed = SubResource("cream_hover")
+theme_override_colors/font_color = Color(0.05, 0.19, 0.16, 1)
+theme_override_colors/font_focus_color = Color(0.05, 0.19, 0.16, 1)
+theme_override_colors/font_hover_color = Color(0.05, 0.19, 0.16, 1)
+theme_override_colors/font_pressed_color = Color(0.05, 0.19, 0.16, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.05, 0.19, 0.16, 1)
+theme_override_font_sizes/font_size = 24
+
+[node name="Space" type="Control" parent="side/options"]
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.25
+mouse_filter = 2
+
+[node name="footer" type="HBoxContainer" parent="side/options"]
+
+[node name="about" type="Button" parent="side/options/footer"]
+text = "c.menu.about.credits"
+custom_minimum_size = Vector2(0, 44)
+flat = true
+size_flags_horizontal = 3
+
+[node name="quit" type="Button" parent="side/options/footer"]
+text = "c.cafe.quit"
+custom_minimum_size = Vector2(0, 44)
+flat = true
+size_flags_horizontal = 3
+
+[connection signal="pressed" from="side/options/first/play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="side/options/first/chef" to="." method="_on_change_character_pressed"]
+[connection signal="pressed" from="side/options/first/settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="side/options/modes/join" to="." method="_on_join_pressed"]
+[connection signal="pressed" from="side/options/modes/host" to="." method="_on_host_pressed"]
+[connection signal="pressed" from="side/options/modes/back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="side/options/footer/about" to="." method="_on_about_pressed"]
+[connection signal="pressed" from="side/options/footer/quit" to="." method="_on_quit_pressed"]

@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://d3h243yic44rr"]
+
+[ext_resource type="Script" uid="uid://cho8r5m78a4ur" path="res://audio/sound.gd" id="1_b0qb1"]
+[ext_resource type="AudioStream" uid="uid://cpyn511c5mtni" path="res://gui/resources/sounds/click.ogg" id="2_mhrce"]
+[ext_resource type="AudioStream" uid="uid://dtr1khfyqr56o" path="res://gui/resources/sounds/hover.ogg" id="3_qft2s"]
+[ext_resource type="AudioStream" uid="uid://dft3m8utnxhs7" path="res://gui/resources/sounds/game_start.ogg" id="4_le874"]
+
+[node name="Sound" type="Node3D" unique_id=1522713818]
+script = ExtResource("1_b0qb1")
+
+[node name="UI" type="Node" parent="." unique_id=1715280669]
+
+[node name="Click" type="AudioStreamPlayer" parent="UI" unique_id=711699613]
+stream = ExtResource("2_mhrce")
+bus = &"SFX"
+
+[node name="Hover" type="AudioStreamPlayer" parent="UI" unique_id=2039805700]
+stream = ExtResource("3_qft2s")
+bus = &"SFX"
+
+[node name="GameStart" type="AudioStreamPlayer" parent="UI" unique_id=246241584]
+stream = ExtResource("4_le874")
+bus = &"SFX"
+
+[node name="Music" type="Node" parent="." unique_id=473283634]

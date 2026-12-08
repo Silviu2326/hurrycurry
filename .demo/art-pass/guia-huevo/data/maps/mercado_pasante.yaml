@@ -1,0 +1,67 @@
+# Hurry Curry! - a game about cooking
+# Copyright (C) 2026 Hurry Curry! Contributors
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published by
+# the Free Software Foundation, version 3 of the License only.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+#
+name: "Mercado de paso"
+players: 3
+difficulty: 3
+score_baseline: 140
+use_palettes: [default]
+order_groups: [burger]
+map:
+    - "*'''''''''''''''''''''*"
+    - "''████▒█████████▒████''"
+    - "''█hFAIMbbeeJDpp#pXs█''"
+    - "''█,.......8........█''"
+    - "''█#...............#█''"
+    - "''█.O...............█''"
+    - "''████|███████|██████''"
+    - "''Ŧ-----------------Ŧ''"
+    - "_______________________"
+    - "_______________________"
+    - "''Ŧ-----------------Ŧ''"
+    - "''████|███████|██████''"
+    - "''█....tc.....tc....█''"
+    - "''█.O......8........█''"
+    - "''█....tc.....tc....█''"
+    - "''█.................█''"
+    - "''██████▒██|██▒██████''"
+    - "*''''''''''?''''''''''*"
+
+tiles:
+    "8": "floor chandelier"
+    "O": "floor" # Portal endpoints supplied by the entity below.
+
+entities:
+    - !customers
+      scaling_factor: 0.65
+      spawn_cooldown: 3.5
+    - !environment [night]
+    - !environment_effect
+      name: rain
+      on: 16
+      off: 24
+    - !player_portal_pair
+      a: [4, 5]
+      b: [4, 13]
+    - !pedestrians
+      from: { start: [0, 8], end: [0, 8] }
+      to: { start: [22, 8], end: [22, 8] }
+      spawn_rate: 0.4
+      speed: 1.1
+    - !pedestrians
+      from: { start: [22, 9], end: [22, 9] }
+      to: { start: [0, 9], end: [0, 9] }
+      spawn_rate: 0.4
+      speed: 1.1

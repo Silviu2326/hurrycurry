@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://mn0avehv0qtt"]
+
+[ext_resource type="ArrayMesh" uid="uid://ce60y0y6dqypp" path="res://map/tiles/window.res" id="1_ek3mj"]
+
+[node name="Window" type="Node3D" unique_id=1268337780]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=753789933]
+transform = Transform3D(-2.18557e-08, 0, 0.5, 0, 0.5, 0, -0.5, 0, -2.18557e-08, 0, 0, 0)
+mesh = ExtResource("1_ek3mj")

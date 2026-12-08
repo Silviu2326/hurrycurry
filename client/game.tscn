@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://c6krh36hoqfg8"]
+
+[ext_resource type="Script" uid="uid://tk4cdqtcuk4x" path="res://game.gd" id="1_sftfn"]
+[ext_resource type="PackedScene" uid="uid://b31mlnao6ybt8" path="res://player/follow_camera.tscn" id="2_s8y6o"]
+[ext_resource type="Script" uid="uid://dgyxsaqaq33sw" path="res://multiplayer.gd" id="6_fbxu8"]
+[ext_resource type="PackedScene" uid="uid://b4gone8fu53r7" path="res://map/map.tscn" id="6_prg6t"]
+[ext_resource type="PackedScene" uid="uid://nroo08m5og0" path="res://map/environment/environment.tscn" id="7_v2apt"]
+
+[node name="Game" type="Node3D" unique_id=438007157]
+script = ExtResource("1_sftfn")
+
+[node name="Multiplayer" type="Node" parent="." unique_id=1217792370]
+script = ExtResource("6_fbxu8")
+
+[node name="FollowCamera" parent="." unique_id=183098155 node_paths=PackedStringArray("target") instance=ExtResource("2_s8y6o")]
+transform = Transform3D(0.728777, 0.294253, -0.618303, 0, 0.902961, 0.429723, 0.684751, -0.313173, 0.658057, -2.36537, 1.99403, 3.29507)
+current = true
+far = 150.0
+target = NodePath("../Center")
+
+[node name="Map" parent="." unique_id=1982524804 instance=ExtResource("6_prg6t")]
+
+[node name="Center" type="Node3D" parent="." unique_id=1442964817]
+
+[node name="Environment" parent="." unique_id=811858736 instance=ExtResource("7_v2apt")]

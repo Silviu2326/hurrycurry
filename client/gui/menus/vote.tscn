@@ -1,0 +1,297 @@
+[gd_scene format=3 uid="uid://46d2nv6g8n0r"]
+
+[ext_resource type="Script" uid="uid://byshs20og68tn" path="res://gui/components/smart_margin_container.gd" id="1_4e8fd"]
+[ext_resource type="Script" uid="uid://bxrr0jqpbvev1" path="res://gui/menus/vote.gd" id="1_5ba54"]
+[ext_resource type="Script" uid="uid://cmncjc06kadpe" path="res://gui/components/blur_setup.gd" id="1_11sxk"]
+[ext_resource type="Script" uid="uid://do6ol03j3w2we" path="res://gui/menus/double_progress_bar.gd" id="1_l3u16"]
+[ext_resource type="Material" uid="uid://beea1pc5nt67r" path="res://gui/resources/materials/dark_blur_material.tres" id="1_oqmdj"]
+[ext_resource type="PackedScene" uid="uid://dj7tqrgpdja42" path="res://gui/overlays/controls_visualization/keyboard/keyboard_button.tscn" id="6_2rwrk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ba54"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_oqmdj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4e8fd"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(1, 1, 1, 0.4)
+
+[sub_resource type="Animation" id="Animation_2rwrk"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Anim:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-500, 0, 0, 0.16666667, 83.333336),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Anim:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, 0, 0, 0.16666667, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Anim:modulate:r")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, 0, 0, 0.16666667, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Anim:modulate:g")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, 0, 0, 0.16666667, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Anim:modulate:b")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, 0, 0, 0.16666667, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Anim:modulate:a")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, 0, 0, 0.16666667, 0.16666667),
+"times": PackedFloat32Array(0)
+}
+tracks/6/type = "bezier"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Anim/SmartMarginContainer/Panel:material:shader_parameter/alpha")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, 0, 0, 0.083333336, 0.16666667),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_6242r"]
+resource_name = "slide"
+length = 0.5
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Anim:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(1, 0),
+"points": PackedFloat32Array(-500, 0, 0, 0.16666667, 83.333336, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Anim:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(1, 0),
+"points": PackedFloat32Array(0, 0, 0, 0.16666667, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Anim:modulate:r")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(2, 0),
+"points": PackedFloat32Array(1, 0, 0, 0.16666667, 0, 1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Anim:modulate:g")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(2, 0),
+"points": PackedFloat32Array(1, 0, 0, 0.16666667, 0, 1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Anim:modulate:b")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(2, 0),
+"points": PackedFloat32Array(1, 0, 0, 0.16666667, 0, 1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Anim:modulate:a")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(1, 0),
+"points": PackedFloat32Array(0, 0, 0, 0.16666667, 0.16666667, 1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/6/type = "bezier"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Anim/SmartMarginContainer/Panel:material:shader_parameter/alpha")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"handle_modes": PackedInt32Array(2, 0),
+"points": PackedFloat32Array(0, 0, 0, 0.083333336, 0.16666667, 1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_b4cfn"]
+_data = {
+&"RESET": SubResource("Animation_2rwrk"),
+&"slide": SubResource("Animation_6242r")
+}
+
+[node name="Vote" type="Control" unique_id=1298395880]
+custom_minimum_size = Vector2(0, 140)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5ba54")
+
+[node name="Anim" type="Node2D" parent="." unique_id=1251936024]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(-500, 0)
+
+[node name="SmartMarginContainer" type="MarginContainer" parent="Anim" unique_id=1565601195]
+custom_minimum_size = Vector2(500, 0)
+offset_right = 500.0
+offset_bottom = 210.0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+script = ExtResource("1_4e8fd")
+metadata/_custom_type_script = "uid://byshs20og68tn"
+
+[node name="Panel" type="Panel" parent="Anim/SmartMarginContainer" unique_id=149545436]
+material = ExtResource("1_oqmdj")
+layout_mode = 2
+script = ExtResource("1_11sxk")
+metadata/_edit_use_anchors_ = true
+
+[node name="Clip" type="PanelContainer" parent="Anim/SmartMarginContainer" unique_id=813806859]
+clip_children = 1
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_5ba54")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Anim/SmartMarginContainer/Clip" unique_id=1206853030]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 0
+
+[node name="TimeoutBar" type="ProgressBar" parent="Anim/SmartMarginContainer/Clip/VBoxContainer" unique_id=312688174]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxEmpty_oqmdj")
+theme_override_styles/fill = SubResource("StyleBoxFlat_4e8fd")
+max_value = 1.0
+step = 0.0
+show_percentage = false
+
+[node name="MarginContainer" type="MarginContainer" parent="Anim/SmartMarginContainer/Clip/VBoxContainer" unique_id=894248032]
+layout_mode = 2
+theme_override_constants/margin_top = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Anim/SmartMarginContainer/Clip/VBoxContainer/MarginContainer" unique_id=827144004]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="InitiatedBy" type="Label" parent="Anim/SmartMarginContainer/Clip/VBoxContainer/MarginContainer/VBoxContainer" unique_id=280033757]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68449897, 0.6844991, 0.68449897, 1)
+theme_override_font_sizes/font_size = 16
+text = "Vote Initiator"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="Anim/SmartMarginContainer/Clip/VBoxContainer/MarginContainer/VBoxContainer" unique_id=462837033]
+layout_mode = 2
+text = "Vote Subject"
+horizontal_alignment = 1
+
+[node name="DoubleProgressBar" type="Control" parent="Anim/SmartMarginContainer/Clip/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1964771673]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+script = ExtResource("1_l3u16")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Anim/SmartMarginContainer/Clip/VBoxContainer/MarginContainer/VBoxContainer" unique_id=784184755]
+layout_mode = 2
+
+[node name="KeyboardButton" parent="Anim/SmartMarginContainer/Clip/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=744392589 instance=ExtResource("6_2rwrk")]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "1"
+
+[node name="Label" type="Label" parent="Anim/SmartMarginContainer/Clip/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1735101180]
+layout_mode = 2
+text = "Vote yes"
+
+[node name="Control" type="Control" parent="Anim/SmartMarginContainer/Clip/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1707332301]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="KeyboardButton2" parent="Anim/SmartMarginContainer/Clip/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=382295674 instance=ExtResource("6_2rwrk")]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "2"
+
+[node name="Label2" type="Label" parent="Anim/SmartMarginContainer/Clip/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=940356643]
+layout_mode = 2
+text = "Vote no"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1250800920]
+libraries/ = SubResource("AnimationLibrary_b4cfn")

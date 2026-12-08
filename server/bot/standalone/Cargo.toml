@@ -1,0 +1,13 @@
+[package]
+name = "hurrycurry-standalone-bot"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+hurrycurry-bot = { path = ".." }
+env_logger = "0.11.10"
+clap = { version = "4.6.1", features = ["derive"] }
+hurrycurry-game-core = { path = "../../game-core" }
+hurrycurry-client-net = { path = "../../client-net", features = ["sync"] }
+log = "0.4.29"
+anyhow = "1.0.102"

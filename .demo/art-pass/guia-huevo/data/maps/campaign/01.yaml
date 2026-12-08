@@ -1,0 +1,70 @@
+# Hurry Curry! - a game about cooking
+# Copyright (C) 2026 Hurry Curry! Contributors
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published by
+# the Free Software Foundation, version 3 of the License only.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+#
+score_baseline: 15
+timer: 60
+map:
+    - "*''''*'''*'''''*'''"
+    - "'''*''''*'*'*'''*'*"
+    - "''████▒█████▒███'*'"
+    - "*'█tc....█..~.s█'''"
+    - "''▒c.ctc.d....⌷█''*"
+    - "'*█tc.c..█....C█'*'"
+    - "''█c.....█XLppp█'''"
+    - "*'████dd████████'''"
+    - "'*''''__'''''''''''"
+    - "'''*''____________!"
+    - "'*'''''''''''''''''"
+
+tiles:
+    "⌷": counter
+    "p": counter
+    "t": table
+    "s": sink
+    "C": cutting-board
+    "L": crate:lettuce
+    "X": trash
+
+    "c": chair
+    "~": floor
+    ".": floor
+    "'": grass
+    "*": tree
+    "!": path
+    "_": path
+    "d": door
+    "▒": wall-window
+    "█": wall
+
+items:
+    "p": plate
+
+entities:
+    - !customers
+
+chef_spawn: "~"
+customer_spawn: "!"
+
+walkable:
+    - door
+    - floor
+    - chair
+    - grass
+    - path
+
+collider:
+    - wall
+    - wall-window
+    - tree

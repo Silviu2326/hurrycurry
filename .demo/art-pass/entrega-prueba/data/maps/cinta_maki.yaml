@@ -1,0 +1,33 @@
+name: "Cinta de makis"
+players: 2
+difficulty: 2
+score_baseline: 100
+use_palettes: [default]
+order_groups: [nigiri, sushi]
+map:
+    - "████████████████"
+    - "█.EDIYPQReaap..█"
+    - "█s.,..........e█"
+    - "█p............b█"
+    - "█h...>>>>V....#█"
+    - "█X...^<<<<.....█"
+    - "█..............█"
+    - "█..............█"
+    - "█..tc..tc..tc..█"
+    - "█..............█"
+    - "████████|███████"
+    - "''''''''?'''''''"
+tiles:
+    "Y": "floor crate:egg"
+    "R": "floor crate:paprika"
+    "P": "floor crate:avocado"
+    "Q": "floor crate:carrot"
+    ">": "floor conveyor --conveyor=1,0"
+    "<": "floor conveyor --conveyor=-1,0"
+    "^": "floor conveyor --conveyor=0,-1"
+    "V": "floor conveyor --conveyor=0,1"
+entities:
+    - !customers
+      scaling_factor: 0.5
+      rush_effect: rain
+    - !environment_effect { name: rain, on: 45, off: 35 }

@@ -1,0 +1,147 @@
+[gd_scene format=3 uid="uid://c8url5fpttbem"]
+
+[ext_resource type="Script" uid="uid://b126k2228nj4s" path="res://gui/menus/main/play.gd" id="2_phxx0"]
+[ext_resource type="Material" uid="uid://2j8a0c0a2ta5" path="res://gui/resources/materials/blur_material.tres" id="3_fsbt7"]
+[ext_resource type="Script" uid="uid://byshs20og68tn" path="res://gui/components/smart_margin_container.gd" id="4_gst6r"]
+[ext_resource type="Script" uid="uid://bd7bylb2t2m0" path="res://gui/components/touch_scroll_container.gd" id="5_cm120"]
+[ext_resource type="FontFile" uid="uid://bo4vh5xkpvrh1" path="res://gui/resources/fonts/font-sansita-swashed.woff2" id="5_ojpbf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ukani"]
+
+[sub_resource type="FontVariation" id="FontVariation_htgmg"]
+base_font = ExtResource("5_ojpbf")
+variation_embolden = 0.5
+
+[node name="PlayMenu" type="Control" unique_id=1252891233]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_phxx0")
+support_anim = false
+
+[node name="side" type="PanelContainer" parent="." unique_id=1284540533]
+material = ExtResource("3_fsbt7")
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 294.0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ukani")
+
+[node name="margin" type="MarginContainer" parent="side" unique_id=1784114587]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+script = ExtResource("4_gst6r")
+
+[node name="options" type="VBoxContainer" parent="side/margin" unique_id=393125381]
+layout_mode = 2
+
+[node name="title" type="Label" parent="side/margin/options" unique_id=793049090]
+auto_translate_mode = 2
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.566408, 0.208917, 0.266045, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = SubResource("FontVariation_htgmg")
+theme_override_font_sizes/font_size = 48
+text = "Hurry Curry!"
+
+[node name="spacer" type="Control" parent="side/margin/options" unique_id=1031721504]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="second" type="VBoxContainer" parent="side/margin/options" unique_id=704950761]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Loading" type="Label" parent="side/margin/options/second" unique_id=135556328]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+text = "c.menu.play.fetching_list"
+horizontal_alignment = 1
+
+[node name="NoServers" type="Label" parent="side/margin/options/second" unique_id=410117321]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+text = "c.menu.play.no_servers"
+horizontal_alignment = 1
+
+[node name="ScrollContainerCustom" type="ScrollContainer" parent="side/margin/options/second" unique_id=333759324]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+script = ExtResource("5_cm120")
+
+[node name="ServerList" type="VBoxContainer" parent="side/margin/options/second/ScrollContainerCustom" unique_id=80221134]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="spacer" type="Control" parent="side/margin/options/second" unique_id=1444292306]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="connect" type="HBoxContainer" parent="side/margin/options/second" unique_id=1829587107]
+layout_mode = 2
+
+[node name="uri" type="LineEdit" parent="side/margin/options/second/connect" unique_id=1944124428]
+auto_translate_mode = 2
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "wss://example.org"
+
+[node name="connect" type="Button" parent="side/margin/options/second/connect" unique_id=1041792506]
+layout_mode = 2
+text = "c.menu.play.connect"
+
+[node name="server" type="HBoxContainer" parent="side/margin/options/second" unique_id=1567357857]
+layout_mode = 2
+
+[node name="control" type="Button" parent="side/margin/options/second/server" unique_id=1099190373]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "c.menu.play.server"
+alignment = 0
+
+[node name="connect" type="Button" parent="side/margin/options/second/server" unique_id=1829531390]
+layout_mode = 2
+text = "c.menu.play.connect"
+
+[node name="editor" type="HBoxContainer" parent="side/margin/options/second" unique_id=1123501321]
+layout_mode = 2
+
+[node name="control" type="Button" parent="side/margin/options/second/editor" unique_id=613744759]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "c.menu.play.editor"
+alignment = 0
+
+[node name="connect" type="Button" parent="side/margin/options/second/editor" unique_id=1523696561]
+layout_mode = 2
+text = "c.menu.play.connect"
+
+[node name="spacer2" type="Control" parent="side/margin/options/second" unique_id=1087902272]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="back" type="Button" parent="side/margin/options/second" unique_id=1719311439]
+layout_mode = 2
+text = "c.menu.back"
+alignment = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="side/margin/options/second" unique_id=1532324619]
+layout_mode = 2
+
+[connection signal="text_changed" from="side/margin/options/second/connect/uri" to="." method="_on_uri_text_changed"]
+[connection signal="pressed" from="side/margin/options/second/connect/connect" to="." method="_on_connect_pressed"]
+[connection signal="pressed" from="side/margin/options/second/server/control" to="." method="_on_server_control_pressed"]
+[connection signal="pressed" from="side/margin/options/second/server/connect" to="." method="_on_server_connect_pressed"]
+[connection signal="pressed" from="side/margin/options/second/editor/control" to="." method="_on_editor_control_pressed"]
+[connection signal="pressed" from="side/margin/options/second/editor/connect" to="." method="_on_editor_connect_pressed"]
+[connection signal="pressed" from="side/margin/options/second/back" to="." method="_on_back_pressed"]

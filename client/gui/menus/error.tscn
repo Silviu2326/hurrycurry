@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://cimgn07lbcs4v"]
+
+[ext_resource type="PackedScene" uid="uid://l4vm07dtda4j" path="res://gui/menus/main/background.tscn" id="2_5fxol"]
+[ext_resource type="Script" uid="uid://bl0n4atrdcogm" path="res://gui/menus/error.gd" id="2_dbe41"]
+[ext_resource type="PackedScene" uid="uid://bg2d78ycorcqk" path="res://gui/menus/transition/scene_transition.tscn" id="4_1nbt3"]
+[ext_resource type="Material" uid="uid://beea1pc5nt67r" path="res://gui/resources/materials/dark_blur_material.tres" id="4_hxkkd"]
+[ext_resource type="StyleBox" uid="uid://de80aw86emnql" path="res://gui/resources/style/square_panel_override.tres" id="5_42a6r"]
+[ext_resource type="Script" uid="uid://cmncjc06kadpe" path="res://gui/components/blur_setup.gd" id="5_ebtqs"]
+[ext_resource type="Script" uid="uid://byshs20og68tn" path="res://gui/components/smart_margin_container.gd" id="5_rfcg2"]
+
+[node name="ErrorMenu" type="Control" unique_id=1514511445]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_dbe41")
+
+[node name="MenuBackground" parent="." unique_id=2057939786 instance=ExtResource("2_5fxol")]
+
+[node name="Panel" type="Panel" parent="." unique_id=192312358]
+material = ExtResource("4_hxkkd")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = ExtResource("5_42a6r")
+script = ExtResource("5_ebtqs")
+
+[node name="SmartMarginContainer" type="MarginContainer" parent="Panel" unique_id=1539898124]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_rfcg2")
+metadata/_custom_type_script = "uid://byshs20og68tn"
+
+[node name="Contents" type="VBoxContainer" parent="Panel/SmartMarginContainer" unique_id=454783322]
+layout_mode = 2
+alignment = 1
+
+[node name="Title" type="Label" parent="Panel/SmartMarginContainer/Contents" unique_id=777220090]
+layout_mode = 2
+theme_override_font_sizes/font_size = 61
+text = "c.menu.error.title"
+horizontal_alignment = 1
+
+[node name="Message" type="Label" parent="Panel/SmartMarginContainer/Contents" unique_id=989678496]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "This should be the error message."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Control" type="Control" parent="Panel/SmartMarginContainer/Contents" unique_id=2080730031]
+custom_minimum_size = Vector2(0, 15.805)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/SmartMarginContainer/Contents" unique_id=847704926]
+layout_mode = 2
+alignment = 1
+
+[node name="Return" type="Button" parent="Panel/SmartMarginContainer/Contents/HBoxContainer" unique_id=2058870738]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "c.menu.ingame.main_menu"
+
+[node name="Reconnect" type="Button" parent="Panel/SmartMarginContainer/Contents/HBoxContainer" unique_id=1168099563]
+layout_mode = 2
+text = "c.menu.ingame.reconnect"
+
+[node name="SceneTransition" parent="." unique_id=1340959213 instance=ExtResource("4_1nbt3")]
+visible = false
+layout_mode = 1
+
+[connection signal="pressed" from="Panel/SmartMarginContainer/Contents/HBoxContainer/Return" to="." method="_on_return_pressed"]
+[connection signal="pressed" from="Panel/SmartMarginContainer/Contents/HBoxContainer/Reconnect" to="." method="_on_reconnect_pressed"]

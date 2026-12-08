@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dfxksiofrs477"]
+
+[ext_resource type="ArrayMesh" uid="uid://b4ayvyhakbe7t" path="res://map/items/french_fries.res" id="1_skqej"]
+
+[node name="FrenchFriesBasket" type="Node3D" unique_id=1793149830]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=972639015]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0, -0.112)
+mesh = ExtResource("1_skqej")

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c8ylx2rsklp2y"]
+
+[ext_resource type="PackedScene" path="res://assets/kenney-food-kit/meat-raw.glb" id="1_kenney"]
+
+[node name="Steak" type="Node3D" unique_id=273592414]
+
+[node name="Mesh" parent="." instance=ExtResource("1_kenney")]
+scale = Vector3(0.7, 0.7, 0.7)

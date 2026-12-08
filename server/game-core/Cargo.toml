@@ -1,0 +1,12 @@
+[package]
+name = "hurrycurry-game-core"
+version = "3.1.2"
+edition = "2024"
+
+[dependencies]
+hurrycurry-protocol = { path = "../protocol" }
+hurrycurry-locale = { path = "../locale" }
+
+log = "0.4.29"
+anyhow = "1.0.102"
+

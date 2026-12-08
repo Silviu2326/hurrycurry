@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3]
+
+[sub_resource type="StandardMaterial3D" id="Material"]
+transparency = 1
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="Sphere"]
+material = SubResource("Material")
+radius = 0.07
+height = 0.14
+
+[node name="ToastSteam" type="CPUParticles3D"]
+emitting = false
+amount = 18
+lifetime = 1.15
+mesh = SubResource("Sphere")
+direction = Vector3(0, 1, 0)
+spread = 18.0
+gravity = Vector3(0, -0.12, 0)
+initial_velocity_min = 0.22
+initial_velocity_max = 0.42
+scale_amount_min = 0.55
+scale_amount_max = 1.1
+color = Color(1, 0.91, 0.76, 0.7)

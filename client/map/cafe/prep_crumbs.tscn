@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://map/cafe/transient_particles.gd" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="Material"]
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="Sphere"]
+material = SubResource("Material")
+radius = 0.035
+height = 0.07
+
+[node name="PrepCrumbs" type="CPUParticles3D"]
+script = ExtResource("1")
+emitting = false
+amount = 9
+lifetime = 0.48
+one_shot = true
+explosiveness = 0.9
+mesh = SubResource("Sphere")
+direction = Vector3(0, 1, 0)
+spread = 70.0
+gravity = Vector3(0, -1.2, 0)
+initial_velocity_min = 0.35
+initial_velocity_max = 0.75
+scale_amount_min = 0.45
+scale_amount_max = 1.0
+color = Color(0.91, 0.71, 0.43, 1)

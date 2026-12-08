@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Hurry Curry!
+Icon=hurrycurry
+GenericName[LANG]=i.short_description
+Exec=hurrycurry-client
+Terminal=false
+StartupNotify=false
+Type=Application
+Categories=Game;
+Keywords=game;cooking;
+PrefersNonDefaultGPU=true

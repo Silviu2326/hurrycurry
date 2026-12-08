@@ -1,0 +1,20 @@
+[workspace]
+members = [
+    "server",
+    "server/book-export",
+    "server/bot",
+    "server/bot/standalone",
+    "server/client-net",
+    "server/data",
+    "server/discover",
+    "server/editor",
+    "server/game-core",
+    "server/game-sim",
+    "server/locale-export",
+    "server/protocol",
+    "server/registry",
+    "server/replaytool",
+    "server/replay",
+    "server/tools",
+]
+resolver = "3"

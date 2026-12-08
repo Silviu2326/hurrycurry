@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://dgtdfctc0x78v"]
+
+[ext_resource type="Shader" uid="uid://b7p7umdb51hhn" path="res://gui/resources/shaders/clouds_canvas_item.gdshader" id="1_ogbng"]
+[ext_resource type="Script" uid="uid://do6ol03j3w2we" path="res://gui/menus/double_progress_bar.gd" id="2_07dxw"]
+[ext_resource type="FontFile" uid="uid://5ixo6b3bd3km" path="res://gui/resources/fonts/font-josefin-sans.woff2" id="2_86n4b"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ogbng"]
+frequency = 0.004
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_07dxw"]
+width = 834
+height = 480
+generate_mipmaps = false
+noise = SubResource("FastNoiseLite_ogbng")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_86n4b"]
+shader = ExtResource("1_ogbng")
+shader_parameter/noise = SubResource("NoiseTexture2D_07dxw")
+shader_parameter/ccloud = Color(0.63119745, 0.6848105, 0.72822344, 1)
+shader_parameter/csky = Color(0.2257854, 0.2183806, 0.60477614, 1)
+
+[sub_resource type="FontVariation" id="FontVariation_cwshh"]
+base_font = ExtResource("2_86n4b")
+variation_opentype = {
+2003265652: 700
+}
+spacing_top = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_86n4b"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_86n4b"]
+bg_color = Color(1, 1, 1, 0.4)
+
+[node name="ScreenInfo" type="Control" unique_id=1334476146]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=642803588]
+material = SubResource("ShaderMaterial_86n4b")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2116706251]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 64
+
+[node name="Motd" type="VBoxContainer" parent="MarginContainer" unique_id=1504875155]
+visible = false
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/Motd" unique_id=489259053]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "[font_size=48][b]Example server[/b]
+
+This is an example motd. Enjoy![/font_size]"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Vote" type="VBoxContainer" parent="MarginContainer" unique_id=1339356330]
+layout_mode = 2
+theme_override_constants/separation = 64
+alignment = 1
+
+[node name="Initiator" type="Label" parent="MarginContainer/Vote" unique_id=193181714]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6862745, 0.6862745, 0.6862745, 1)
+theme_override_font_sizes/font_size = 32
+text = "Initiator"
+horizontal_alignment = 1
+
+[node name="Subject" type="Label" parent="MarginContainer/Vote" unique_id=1055151199]
+layout_mode = 2
+theme_override_fonts/font = SubResource("FontVariation_cwshh")
+theme_override_font_sizes/font_size = 48
+text = "Subject"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="DoubleProgressBar" type="Control" parent="MarginContainer/Vote" unique_id=852389236]
+custom_minimum_size = Vector2(512, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+script = ExtResource("2_07dxw")
+metadata/_custom_type_script = "uid://do6ol03j3w2we"
+
+[node name="TimeoutBar" type="ProgressBar" parent="." unique_id=1867003636]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -4.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/background = SubResource("StyleBoxEmpty_86n4b")
+theme_override_styles/fill = SubResource("StyleBoxFlat_86n4b")
+max_value = 1.0
+step = 0.0
+value = 0.5
+show_percentage = false

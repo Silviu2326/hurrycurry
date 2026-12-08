@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cvnkxd1tslqvf"]
+
+[ext_resource type="ArrayMesh" uid="uid://cy1ifpobr21c0" path="res://map/items/donut/donut-dough.res" id="1_65l5f"]
+[ext_resource type="Material" uid="uid://cg7o7rn06bve1" path="res://map/items/dough_material.tres" id="2_65l5f"]
+
+[node name="Donut" type="Node3D" unique_id=517668687]
+
+[node name="Dough" type="MeshInstance3D" parent="." unique_id=697273469]
+transform = Transform3D(0.35, 0, 0, 0, 0.35, 0, 0, 0, 0.35, 0, 0, 0)
+mesh = ExtResource("1_65l5f")
+surface_material_override/0 = ExtResource("2_65l5f")

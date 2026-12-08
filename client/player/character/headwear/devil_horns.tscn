@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://ciw1ngkslskaw"]
+
+[ext_resource type="ArrayMesh" uid="uid://mwaobrw3mab4" path="res://player/character/headwear/devil_horn.res" id="1_kadxh"]
+
+[node name="DevilHorns" type="Node3D" unique_id=997946975]
+
+[node name="Left" type="MeshInstance3D" parent="." unique_id=319747709]
+transform = Transform3D(-1.74846e-08, -0.16383, -0.172073, 0, 0.114715, -0.245746, 0.4, -7.16125e-09, -7.52155e-09, -0.8, 0.75, 0)
+mesh = ExtResource("1_kadxh")
+
+[node name="Right" type="MeshInstance3D" parent="." unique_id=1059260263]
+transform = Transform3D(-1.74846e-08, 0.16383, 0.172073, 0, 0.114715, -0.245746, -0.4, -7.16125e-09, -7.52155e-09, 0.8, 0.75, 0)
+mesh = ExtResource("1_kadxh")

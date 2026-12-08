@@ -1,0 +1,57 @@
+# Hurry Curry! - a game about cooking
+# Copyright (C) 2026 Hurry Curry! Contributors
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published by
+# the Free Software Foundation, version 3 of the License only.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+#
+name: "Capture the Curry!"
+players: 4
+difficulty: 3
+recipes: none
+score_baseline: 100000
+timer: 120
+use_palettes: [default]
+map:
+    - "BBBBBBB......ctc..c."
+    - "B.....u...ccc.c..ctc"
+    - "B.....u..ctttc..c.c."
+    - "B..Ø..o...ccc..ctc.."
+    - "B.....o......c..c..c"
+    - "B.......ctc.ctc....t"
+    - "B............c.....c"
+    - "CC.CC...#aa##..CC.CC"
+    - "C...C..........C...C"
+    - "C.#.C.#ee.~....C...C"
+    - "C.#.C......rr#.C##.C"
+    - "C...C..........C...C"
+    - "CC.CC..#aa##...CC.CC"
+    - ".....cc............A"
+    - "....cttc..cc.......A"
+    - "..c..cc..cttc......A"
+    - ".ctc..c...cc....ø..A"
+    - "..c..ctc.c.........A"
+    - "......c.ctc........A"
+    - "..ctc....c...AAAAAAA"
+
+tiles:
+    "a": "floor stove"
+    "Ø": "floor conveyor"
+    "ø": "floor conveyor"
+    "~": "floor --chef-spawn --customer-spawn"
+    "A": "wall:blue"
+    "B": "wall:red"
+    "C": "wall:green"
+
+entities:
+    - !ctf_minigame
+      items: [lettuce, pizza]
+      spawnpoints: [[3, 3], [16, 16]]

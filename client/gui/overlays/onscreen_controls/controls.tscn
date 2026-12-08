@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://bq2sqb1u1l5ve"]
+
+[ext_resource type="PackedScene" uid="uid://dmr0fcamx7t56" path="res://gui/overlays/onscreen_controls/virtual_joystick_scene.tscn" id="1_4k4lh"]
+[ext_resource type="Script" uid="uid://b25j7ua3og5rh" path="res://gui/overlays/onscreen_controls/controls.gd" id="1_rnoki"]
+[ext_resource type="Texture2D" uid="uid://bnxllatlo4clg" path="res://gui/resources/icons/boost.webp" id="2_i4ife"]
+[ext_resource type="Texture2D" uid="uid://dcgt82qkya880" path="res://gui/resources/icons/interact.webp" id="3_37rne"]
+[ext_resource type="Texture2D" uid="uid://qto5rj6wlaeb" path="res://gui/resources/icons/pause.webp" id="5_4bttq"]
+[ext_resource type="Texture2D" uid="uid://c5tynb5cofp2p" path="res://gui/resources/icons/open_chat.svg" id="6_pw2ng"]
+
+[node name="OnscreenControls" type="Control" unique_id=1005718269]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rnoki")
+support_anim = null
+auto_anim = null
+
+[node name="MovementStick" parent="." unique_id=784964015 instance=ExtResource("1_4k4lh")]
+modulate = Color(1, 1, 1, 0.752941)
+layout_mode = 1
+offset_top = -300.0
+offset_bottom = 0.0
+joystick_mode = 1
+
+[node name="Buttons" type="Control" parent="." unique_id=1444894564]
+modulate = Color(1, 1, 1, 0.752941)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -300.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Boost" type="TouchScreenButton" parent="Buttons" unique_id=2098457571]
+position = Vector2(150, 25)
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("2_i4ife")
+
+[node name="InteractL" type="TouchScreenButton" parent="Buttons" unique_id=2030978112]
+position = Vector2(25, 150)
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("3_37rne")
+
+[node name="InteractR" type="TouchScreenButton" parent="Buttons" unique_id=1220259904]
+position = Vector2(150, 150)
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("3_37rne")
+
+[node name="Buttons2" type="Control" parent="." unique_id=669794865]
+modulate = Color(1, 1, 1, 0.752941)
+anchors_preset = 0
+offset_right = 300.0
+offset_bottom = 300.0
+mouse_filter = 2
+
+[node name="OpenChat" type="TouchScreenButton" parent="Buttons2" unique_id=1656709383]
+position = Vector2(175, 50)
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("6_pw2ng")
+
+[node name="Pause" type="TouchScreenButton" parent="Buttons2" unique_id=640033902]
+position = Vector2(50, 50)
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("5_4bttq")
+
+[connection signal="pressed" from="Buttons/Boost" to="." method="_on_boost_pressed"]
+[connection signal="released" from="Buttons/Boost" to="." method="_on_boost_released"]
+[connection signal="pressed" from="Buttons/InteractL" to="." method="_on_interact_l_pressed"]
+[connection signal="released" from="Buttons/InteractL" to="." method="_on_interact_l_released"]
+[connection signal="pressed" from="Buttons/InteractR" to="." method="_on_interact_r_pressed"]
+[connection signal="released" from="Buttons/InteractR" to="." method="_on_interact_r_released"]
+[connection signal="pressed" from="Buttons2/OpenChat" to="." method="_on_open_chat_pressed"]
+[connection signal="released" from="Buttons2/OpenChat" to="." method="_on_open_chat_released"]
+[connection signal="pressed" from="Buttons2/Pause" to="." method="_on_pause_pressed"]
+[connection signal="released" from="Buttons2/Pause" to="." method="_on_pause_released"]

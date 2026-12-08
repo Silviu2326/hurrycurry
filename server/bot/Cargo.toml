@@ -1,0 +1,15 @@
+[package]
+name = "hurrycurry-bot"
+version = "3.1.2"
+edition = "2024"
+
+[dependencies]
+hurrycurry-game-core = { path = "../game-core" }
+
+log = "0.4.29"
+anyhow = "1.0.102"
+rand = "0.10.1"
+
+[features]
+# default = ["debug_events"]
+debug_events = []

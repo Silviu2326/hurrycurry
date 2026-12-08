@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dgg7srscxmtmy"]
+
+[ext_resource type="FontFile" uid="uid://bo4vh5xkpvrh1" path="res://gui/resources/fonts/font-sansita-swashed.woff2" id="1_3pq52"]
+
+[sub_resource type="FontVariation" id="FontVariation_ligxx"]
+base_font = ExtResource("1_3pq52")
+variation_opentype = {
+2003265652: 700
+}
+
+[node name="UnknownOrder" type="Node3D" unique_id=1440369537]
+
+[node name="Label3D" type="Label3D" parent="." unique_id=717159416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.189058, 0)
+pixel_size = 0.0025
+billboard = 1
+modulate = Color(0, 0, 0, 1)
+text = "!"
+font = SubResource("FontVariation_ligxx")
+font_size = 256
+outline_size = 0

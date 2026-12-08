@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dgifus08aktx0"]
+
+[ext_resource type="ArrayMesh" uid="uid://ke5s5itvrqce" path="res://map/items/bun.res" id="1_limvy"]
+
+[node name="Bun" type="Node3D" unique_id=1561269631]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=338156627]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+mesh = ExtResource("1_limvy")

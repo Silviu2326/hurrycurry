@@ -1,0 +1,53 @@
+# Hurry Curry! - a game about cooking
+# Copyright (C) 2026 Hurry Curry! Contributors
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published by
+# the Free Software Foundation, version 3 of the License only.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+#
+name: "Street Food"
+players: 2
+difficulty: 1
+hand_count: 2
+score_baseline: 110
+use_palettes: [default]
+map:
+    - "*'''''''''''____''''''''''*'"
+    - "''''''''*'''____'''''*'''''*"
+    - "'''*''''''''____''''''''*'''"
+    - "'█████████''____''██▒███▒██'"
+    - "'█hggsAIF█'Ŧ____Ŧ'█ctc.ctc█'"
+    - "'█p1....1|--____--|...8...█'"
+    - "'█p1....1|--,___--|...8...█'"
+    - "'█#peebbX█'Ŧ____Ŧ'█ctc.ctc█'"
+    - "'█████████''____''██▒███▒██'"
+    - "''''''''''''____''''''''''''"
+    - "''''''''''''____''''''''''''"
+    - "''''''''''''___!''''''*'''''"
+
+tiles:
+    "8": "floor chandelier"
+    "1": "floor ceiling-lamp"
+    ",": "street --chef-spawn"
+
+entities:
+    - !customers
+    - !environment [night]
+    - !pedestrians
+      from: { start: [12, 0], end: [15, 0] }
+      to: { start: [12, 11], end: [15, 11] }
+      spawn_rate: 0.5
+      speed: 0.8
+    - !pedestrians
+      to: { start: [12, 0], end: [15, 0] }
+      from: { start: [12, 11], end: [15, 11] }
+      spawn_rate: 0.5
+      speed: 0.8

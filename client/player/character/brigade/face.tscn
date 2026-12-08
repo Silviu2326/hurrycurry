@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="ink"]
+albedo_color = Color(0.055, 0.036, 0.045, 1)
+
+[sub_resource type="SphereMesh" id="eye"]
+material = SubResource("ink")
+radius = 0.085
+height = 0.215
+radial_segments = 10
+rings = 5
+
+[node name="Face" type="Node3D"]
+
+[node name="Left" type="MeshInstance3D" parent="."]
+position = Vector3(-0.24, 0, 0)
+mesh = SubResource("eye")
+
+[node name="Right" type="MeshInstance3D" parent="."]
+position = Vector3(0.24, 0, 0)
+mesh = SubResource("eye")

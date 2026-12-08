@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bk6ufdmbtrkkh"]
+
+[ext_resource type="ArrayMesh" uid="uid://b8v4k4o8cusn4" path="res://map/tiles/fence_t.res" id="1_i484t"]
+
+[node name="FenceT" type="Node3D" unique_id=1903555463]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=891470237]
+transform = Transform3D(50, 0, 0, 0, 50, 0, 0, 0, 50, 0, 0, 0)
+mesh = ExtResource("1_i484t")

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://ctwkcro4c528y"]
+
+[ext_resource type="ArrayMesh" uid="uid://rlvhl2hknvf6" path="res://map/tiles/sink_backsplash.res" id="1_bwi78"]
+
+[node name="Sink" type="Node3D" unique_id=921333855]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1099590544]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+mesh = ExtResource("1_bwi78")

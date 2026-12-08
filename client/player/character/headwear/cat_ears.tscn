@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dspkdcg1ui6dl"]
+
+[ext_resource type="ArrayMesh" uid="uid://3k87npushfgh" path="res://player/character/headwear/cat_ears.res" id="1_5c3r8"]
+[ext_resource type="Script" uid="uid://cyyugv3ylq8ux" path="res://player/character/headwear/cat_ears.gd" id="1_q747p"]
+
+[node name="CatEars" type="Node3D" unique_id=984113826]
+script = ExtResource("1_q747p")
+
+[node name="Right" type="Node3D" parent="." unique_id=2100889132]
+
+[node name="Mesh" type="MeshInstance3D" parent="Right" unique_id=1124875900]
+transform = Transform3D(0.28284273, -0.28284273, 0, 0.28284273, 0.28284273, 0, 0, 0, 0.4, -0.645, 0.7, 0)
+mesh = ExtResource("1_5c3r8")
+
+[node name="Left" type="Node3D" parent="." unique_id=1057112591]
+
+[node name="Mesh" type="MeshInstance3D" parent="Left" unique_id=1314823784]
+transform = Transform3D(0.28284273, 0.28284273, 0, -0.28284273, 0.28284273, 0, 0, 0, 0.4, 0.645, 0.7, 0)
+mesh = ExtResource("1_5c3r8")

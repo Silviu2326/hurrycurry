@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://dbd6k56l4p0ls"]
+
+[ext_resource type="Script" uid="uid://cfweimyoq5vv0" path="res://gui/menus/chat.gd" id="1_gntkb"]
+[ext_resource type="Material" uid="uid://beea1pc5nt67r" path="res://gui/resources/materials/dark_blur_material.tres" id="2_1au48"]
+[ext_resource type="StyleBox" uid="uid://bw4jamyna1top" path="res://gui/resources/style/panel_style_sidebar.tres" id="4_d4nta"]
+[ext_resource type="Script" uid="uid://cmncjc06kadpe" path="res://gui/components/blur_setup.gd" id="5_l1coj"]
+[ext_resource type="Script" uid="uid://bd7bylb2t2m0" path="res://gui/components/touch_scroll_container.gd" id="6_ff15x"]
+
+[node name="ChatOpen" type="Control" unique_id=2023475735]
+layout_mode = 3
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 296.0
+grow_vertical = 2
+script = ExtResource("1_gntkb")
+support_anim = false
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=947723788]
+material = ExtResource("2_1au48")
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 296.0
+grow_vertical = 2
+theme_override_styles/panel = ExtResource("4_d4nta")
+script = ExtResource("5_l1coj")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1727397765]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=1494822989]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="ScrollContainerCustom" type="ScrollContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=505698548]
+material = ExtResource("2_1au48")
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("6_ff15x")
+auto_scroll_to_bottom = true
+
+[node name="Messages" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainerCustom" unique_id=284153322]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Spactators" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=532668596]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6862745, 0.6862745, 0.6862745, 1)
+theme_override_font_sizes/font_size = 14
+text = "c.chat.spectator_count"
+horizontal_alignment = 1
+
+[node name="JoinGameToChat" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=222381199]
+layout_mode = 2
+text = "c.chat.join_to_send"
+horizontal_alignment = 1
+
+[node name="LineEdit" type="LineEdit" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1024788333 groups=["autoselect"]]
+layout_mode = 2
+placeholder_text = "c.chat.write_message"
+keep_editing_on_text_submit = true
+
+[connection signal="text_submitted" from="PanelContainer/MarginContainer/VBoxContainer/LineEdit" to="." method="_on_line_edit_text_submitted"]

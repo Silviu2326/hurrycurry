@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dngt21phuitvu"]
+
+[ext_resource type="Shader" uid="uid://bf1jo3phn2pvs" path="res://map/tiles/floor.gdshader" id="1_7ju4h"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_7ju4h")
+shader_parameter/eps = 0.01
+shader_parameter/color_a = Color(0.47504258, 0.47504288, 0.47504282, 1)
+shader_parameter/color_b = Color(0.95029587, 0.95029587, 0.95029587, 1)

@@ -1,0 +1,149 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="oak"]
+albedo_color = Color(0.67059, 0.40784, 0.27451, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="wine"]
+albedo_color = Color(0.66667, 0.29412, 0.27451, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="gold"]
+albedo_color = Color(0.90196, 0.72941, 0.41176, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="petal"]
+albedo_color = Color(0.97255, 0.89412, 0.7451, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="leaf"]
+albedo_color = Color(0.43922, 0.59216, 0.41961, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="stem"]
+albedo_color = Color(0.29804, 0.43137, 0.29804, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="clay"]
+albedo_color = Color(0.74118, 0.4549, 0.33725, 1)
+roughness = 0.84
+
+[sub_resource type="BoxMesh" id="BoxMesh"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh"]
+radius = 0.5
+height = 1.0
+radial_segments = 20
+rings = 10
+
+[node name="WindowBox" type="Node3D"]
+
+[node name="Planter" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.12, 0)
+scale = Vector3(1.25, 0.24, 0.33)
+mesh = SubResource("BoxMesh")
+material_override = SubResource("clay")
+
+[node name="Lip" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.23, 0)
+scale = Vector3(1.31, 0.075, 0.36)
+mesh = SubResource("BoxMesh")
+material_override = SubResource("oak")
+
+[node name="Leaf0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.483, 0.32, 0.035)
+scale = Vector3(0.17, 0.29, 0.14)
+rotation = Vector3(0.18, 0, -0.48)
+mesh = SubResource("SphereMesh")
+material_override = SubResource("stem")
+
+[node name="Flower0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.448, 0.45, 0.08)
+scale = Vector3(0.145, 0.115, 0.105)
+mesh = SubResource("SphereMesh")
+material_override = SubResource("petal")
+
+[node name="Pollen0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.448, 0.465, 0.135)
+scale = Vector3(0.056, 0.051, 0.029)
+mesh = SubResource("SphereMesh")
+material_override = SubResource("gold")
+
+[node name="Leaf1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.322, 0.37087, 0.035)
+scale = Vector3(0.17, 0.29, 0.14)
+rotation = Vector3(0.18, 0, 0.48)
+mesh = SubResource("SphereMesh")
+material_override = SubResource("leaf")
+
+[node name="Leaf2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.161, 0.23849, 0.035)
+scale = Vector3(0.17, 0.29, 0.14)
+rotation = Vector3(0.18, 0, -0.48)
+mesh = SubResource("SphereMesh")
+material_override = SubResource("stem")
+
+[node name="Flower2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.126, 0.36849, 0.08)
+scale = Vector3(0.145, 0.115, 0.105)
+mesh = SubResource("SphereMesh")
+material_override = SubResource("wine")
+
+[node name="Pollen2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.126, 0.38349, 0.135)
+scale = Vector3(0.056, 0.051, 0.029)
+mesh = SubResource("SphereMesh")
+material_override = SubResource("gold")
+
+[node name="Leaf3" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.39973, 0.035)
+scale = Vector3(0.17, 0.29, 0.14)
+rotation = Vector3(0.18, 0, 0.48)
+mesh = SubResource("SphereMesh")
+material_override = SubResource("leaf")
+
+[node name="Leaf4" type="MeshInstance3D" parent="."]
+position = Vector3(0.161, 0.27376, 0.035)
+scale = Vector3(0.17, 0.29, 0.14)
+rotation = Vector3(0.18, 0, -0.48)
+mesh = SubResource("SphereMesh")
+material_override = SubResource("stem")
+
+[node name="Flower4" type="MeshInstance3D" parent="."]
+position = Vector3(0.196, 0.40376, 0.08)
+scale = Vector3(0.145, 0.115, 0.105)
+mesh = SubResource("SphereMesh")
+material_override = SubResource("petal")
+
+[node name="Pollen4" type="MeshInstance3D" parent="."]
+position = Vector3(0.196, 0.41876, 0.135)
+scale = Vector3(0.056, 0.051, 0.029)
+mesh = SubResource("SphereMesh")
+material_override = SubResource("gold")
+
+[node name="Leaf5" type="MeshInstance3D" parent="."]
+position = Vector3(0.322, 0.31436, 0.035)
+scale = Vector3(0.17, 0.29, 0.14)
+rotation = Vector3(0.18, 0, 0.48)
+mesh = SubResource("SphereMesh")
+material_override = SubResource("leaf")
+
+[node name="Leaf6" type="MeshInstance3D" parent="."]
+position = Vector3(0.483, 0.37527, 0.035)
+scale = Vector3(0.17, 0.29, 0.14)
+rotation = Vector3(0.18, 0, -0.48)
+mesh = SubResource("SphereMesh")
+material_override = SubResource("stem")
+
+[node name="Flower6" type="MeshInstance3D" parent="."]
+position = Vector3(0.518, 0.50527, 0.08)
+scale = Vector3(0.145, 0.115, 0.105)
+mesh = SubResource("SphereMesh")
+material_override = SubResource("wine")
+
+[node name="Pollen6" type="MeshInstance3D" parent="."]
+position = Vector3(0.518, 0.52027, 0.135)
+scale = Vector3(0.056, 0.051, 0.029)
+mesh = SubResource("SphereMesh")
+material_override = SubResource("gold")

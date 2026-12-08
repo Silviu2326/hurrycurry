@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c15xsbx0bduqt"]
+
+[ext_resource type="ArrayMesh" uid="uid://dd4g04lgvsly5" path="res://map/tiles/cutting_board.res" id="1_cuxby"]
+[ext_resource type="PackedScene" uid="uid://c8t04dfp45a86" path="res://map/tiles/rolling_pin.tscn" id="2_cuxby"]
+
+[node name="RollingBoard" type="Node3D" unique_id=145149049]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1864479003]
+transform = Transform3D(0.4, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.075, 0.5, 0)
+mesh = ExtResource("1_cuxby")
+
+[node name="RollingPin" parent="." unique_id=397072105 instance=ExtResource("2_cuxby")]
+transform = Transform3D(0.0979824, 0, -0.9951882, 0, 1, 0, 0.9951882, 0, 0.0979824, 0.3562666, 0.575, 0)

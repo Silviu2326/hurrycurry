@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/kenney-food-kit/cabbage.glb" id="food"]
+[ext_resource type="PackedScene" path="res://player/character/brigade/face.tscn" id="face"]
+
+[node name="Mascot" type="Node3D"]
+
+[node name="Head" parent="." instance=ExtResource("food")]
+position = Vector3(-0.00000, -0.70448, -0.00000)
+scale = Vector3(4.58359, 4.58359, 4.58359)
+
+[node name="Face" parent="." instance=ExtResource("face")]
+position = Vector3(0, -0.04, 0.88800)

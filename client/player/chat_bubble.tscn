@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cgi6vcfrnqp0i"]
+
+[ext_resource type="Script" uid="uid://cgawpg2ll6vx1" path="res://player/chat_bubble.gd" id="1_4v1cx"]
+[ext_resource type="PackedScene" uid="uid://5rcfoyuiwuya" path="res://player/chat_message.tscn" id="2_lyyq0"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_u8lr5"]
+size = Vector2(2, 0.5)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_mko8a"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5iy0t"]
+resource_local_to_scene = true
+transparency = 1
+no_depth_test = true
+shading_mode = 0
+albedo_texture = SubResource("ViewportTexture_mko8a")
+billboard_mode = 1
+
+[node name="ChatBubble" type="MeshInstance3D" unique_id=1144632585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+mesh = SubResource("QuadMesh_u8lr5")
+surface_material_override/0 = SubResource("StandardMaterial3D_5iy0t")
+script = ExtResource("1_4v1cx")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=38120223]
+disable_3d = true
+transparent_bg = true
+size = Vector2i(512, 128)
+
+[node name="ChatMessage" parent="SubViewport" unique_id=449750458 instance=ExtResource("2_lyyq0")]

@@ -1,0 +1,27 @@
+name: "Curry entre dos patios"
+players: 2
+difficulty: 3
+score_baseline: 105
+use_palettes: [default]
+order_groups: [curry]
+map:
+    - "███████████████████"
+    - "█.BEfaaa...FHeeps.█"
+    - "█..,..............█"
+    - "█.......█.........█"
+    - "█...O...█.........█"
+    - "█.......█.........█"
+    - "█.......█....O....█"
+    - "█.hX....█.........█"
+    - "█.......█.........█"
+    - "█..........tc..ct.█"
+    - "█.................█"
+    - "██████████████|████"
+    - "''''''''''''''?''''"
+tiles:
+    "O": "floor"
+entities:
+    - !customers
+      scaling_factor: 1
+      spawn_cooldown: 8
+    - !player_portal_pair { a: [4, 4], b: [13, 6] }

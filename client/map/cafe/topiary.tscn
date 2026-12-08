@@ -1,0 +1,171 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://map/cafe/leaves_breeze.gdshader" id="breeze"]
+
+[sub_resource type="StandardMaterial3D" id="pot"]
+albedo_color = Color(0.70588, 0.42745, 0.32549, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="rim"]
+albedo_color = Color(0.81176, 0.56078, 0.43922, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="trunk"]
+albedo_color = Color(0.46667, 0.31765, 0.22745, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="leaf"]
+albedo_color = Color(0.40784, 0.51765, 0.36471, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="dark"]
+albedo_color = Color(0.29804, 0.43922, 0.34902, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="top"]
+albedo_color = Color(0.51765, 0.59608, 0.33725, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="fruit"]
+albedo_color = Color(0.89804, 0.62745, 0.29412, 1)
+roughness = 0.84
+
+[sub_resource type="CylinderMesh" id="CylinderMesh"]
+top_radius = 0.5
+bottom_radius = 0.46
+height = 1.0
+radial_segments = 20
+
+[sub_resource type="SphereMesh" id="SphereMesh"]
+radius = 0.5
+height = 1.0
+radial_segments = 20
+rings = 10
+
+[sub_resource type="ShaderMaterial" id="FoliageDark"]
+shader = ExtResource("breeze")
+shader_parameter/leaf_color = Color(0.29804, 0.43922, 0.34902, 1)
+
+[sub_resource type="ShaderMaterial" id="FoliageLeaf"]
+shader = ExtResource("breeze")
+shader_parameter/leaf_color = Color(0.40784, 0.51765, 0.36471, 1)
+
+[sub_resource type="ShaderMaterial" id="FoliageTop"]
+shader = ExtResource("breeze")
+shader_parameter/leaf_color = Color(0.51765, 0.59608, 0.33725, 1)
+
+[node name="OrangeTree" type="Node3D"]
+
+[node name="Planter" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.3, 0)
+scale = Vector3(0.81, 0.6, 0.81)
+mesh = SubResource("CylinderMesh")
+material_override = SubResource("pot")
+
+[node name="Rim" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.58, 0)
+scale = Vector3(0.89, 0.11, 0.89)
+mesh = SubResource("CylinderMesh")
+material_override = SubResource("rim")
+
+[node name="Trunk" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.01, 0)
+scale = Vector3(0.16, 0.92, 0.16)
+mesh = SubResource("CylinderMesh")
+material_override = SubResource("trunk")
+
+[node name="Canopy" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.73, 0)
+scale = Vector3(1.35, 1.38, 1.2)
+mesh = SubResource("SphereMesh")
+material_override = SubResource("FoliageDark")
+
+[node name="Foliage0" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.73, 0.39)
+scale = Vector3(0.74, 0.78, 0.71)
+mesh = SubResource("SphereMesh")
+material_override = SubResource("FoliageTop")
+
+[node name="Orange0" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.76, 0.7)
+scale = Vector3(0.157, 0.157, 0.157)
+mesh = SubResource("SphereMesh")
+material_override = SubResource("fruit")
+
+[node name="Foliage1" type="MeshInstance3D" parent="."]
+position = Vector3(0.32837, 1.88599, 0.24316)
+scale = Vector3(0.74, 0.78, 0.71)
+mesh = SubResource("SphereMesh")
+material_override = SubResource("FoliageLeaf")
+
+[node name="Orange1" type="MeshInstance3D" parent="."]
+position = Vector3(0.57856, 1.91599, 0.43644)
+scale = Vector3(0.157, 0.157, 0.157)
+mesh = SubResource("SphereMesh")
+material_override = SubResource("fruit")
+
+[node name="Foliage2" type="MeshInstance3D" parent="."]
+position = Vector3(0.40947, 1.66058, -0.08678)
+scale = Vector3(0.74, 0.78, 0.71)
+mesh = SubResource("SphereMesh")
+material_override = SubResource("FoliageLeaf")
+
+[node name="Orange2" type="MeshInstance3D" parent="."]
+position = Vector3(0.72145, 1.69058, -0.15576)
+scale = Vector3(0.157, 0.157, 0.157)
+mesh = SubResource("SphereMesh")
+material_override = SubResource("fruit")
+
+[node name="Foliage3" type="MeshInstance3D" parent="."]
+position = Vector3(0.18223, 1.60491, -0.35138)
+scale = Vector3(0.74, 0.78, 0.71)
+mesh = SubResource("SphereMesh")
+material_override = SubResource("FoliageTop")
+
+[node name="Orange3" type="MeshInstance3D" parent="."]
+position = Vector3(0.32107, 1.63491, -0.63068)
+scale = Vector3(0.157, 0.157, 0.157)
+mesh = SubResource("SphereMesh")
+material_override = SubResource("fruit")
+
+[node name="Foliage4" type="MeshInstance3D" parent="."]
+position = Vector3(-0.18223, 1.85509, -0.35138)
+scale = Vector3(0.74, 0.78, 0.71)
+mesh = SubResource("SphereMesh")
+material_override = SubResource("FoliageLeaf")
+
+[node name="Orange4" type="MeshInstance3D" parent="."]
+position = Vector3(-0.32107, 1.88509, -0.63068)
+scale = Vector3(0.157, 0.157, 0.157)
+mesh = SubResource("SphereMesh")
+material_override = SubResource("fruit")
+
+[node name="Foliage5" type="MeshInstance3D" parent="."]
+position = Vector3(-0.40947, 1.79942, -0.08678)
+scale = Vector3(0.74, 0.78, 0.71)
+mesh = SubResource("SphereMesh")
+material_override = SubResource("FoliageLeaf")
+
+[node name="Orange5" type="MeshInstance3D" parent="."]
+position = Vector3(-0.72145, 1.82942, -0.15576)
+scale = Vector3(0.157, 0.157, 0.157)
+mesh = SubResource("SphereMesh")
+material_override = SubResource("fruit")
+
+[node name="Foliage6" type="MeshInstance3D" parent="."]
+position = Vector3(-0.32837, 1.57401, 0.24316)
+scale = Vector3(0.74, 0.78, 0.71)
+mesh = SubResource("SphereMesh")
+material_override = SubResource("FoliageTop")
+
+[node name="Orange6" type="MeshInstance3D" parent="."]
+position = Vector3(-0.57856, 1.60401, 0.43644)
+scale = Vector3(0.157, 0.157, 0.157)
+mesh = SubResource("SphereMesh")
+material_override = SubResource("fruit")
+
+[node name="UpperLeaves" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.13, 0)
+scale = Vector3(0.92, 0.68, 0.89)
+mesh = SubResource("SphereMesh")
+material_override = SubResource("FoliageLeaf")

@@ -1,0 +1,56 @@
+# Hurry Curry! - a game about cooking
+# Copyright (C) 2026 Hurry Curry! Contributors
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published by
+# the Free Software Foundation, version 3 of the License only.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+#
+name: "5 Star"
+players: 4
+difficulty: 3
+score_baseline: 200
+hand_count: 2
+use_palettes: [default]
+map:
+    - "             '''''''''''''    "
+    - "  *''*''''''''*''''*'''*''*'  "
+    - " ''''''''*''''''''*'''''''''  "
+    - "'''██████████████████████''*' "
+    - "'''█c..........|.......d█'''' "
+    - "'''▒tc..c...c..|..ppr..a▒'''' "
+    - " ''█c..ctc.ctc.█..p#r..a▒''*' "
+    - " ''█...ctc.ctc.w.......b█''*' "
+    - " ''█c...c...c..w..##e..b█X''  "
+    - "'''▒tc.........w..f#e..#█'''  "
+    - "'''▒tc.........w.....,..|--'' "
+    - "'''█c...c...c..█...██||██'-*' "
+    - "'''█...ctc.ctc.█s..█A..G█'-*' "
+    - "'''█c..........█s..█B..H█'-*' "
+    - " ''▒tc.ctc.ctc.██|██C..I█'-'' "
+    - " ''▒c...c...c..v..h█D..J█'-'' "
+    - " ''█...........v..#█E..K█'-'' "
+    - " ''█...........v..f█F..L█'-'' "
+    - " ''█.c......c..v..f██||██'-'' "
+    - " ''▒ctc....ctc.█.......e█'-'' "
+    - "'''▒ctc....ctc.|.......#█'-'' "
+    - "'''█.c......c..█uuoo####█'-'' "
+    - "'''██▒███||██▒██████▒██▒█'-'' "
+    - "'''''''''--'''''''''''''''-'''"
+    - "''''Ŧ''''--''''Ŧ'''''''Ŧ''-'''"
+    - "_____________________________'"
+    - "_!___________________________'"
+    - " ____________________________'"
+    - "  ''''''''''''''''''''''''''' "
+    - "     '''''''''''''''''''''    "
+
+entities:
+    - !customers
+      scaling_factor: 0.25
